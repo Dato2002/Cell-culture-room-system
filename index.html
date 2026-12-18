@@ -3693,8 +3693,6 @@
                 finally { document.body.removeChild(ta); }
             });
 
-            });
-
             window.addEventListener('storage', e => {
                 if (e.key === CRYO_KEY) { loadCryo(); renderCryo(); }
             });
