@@ -3673,8 +3673,7 @@
             }
             $('cryoCsvBtn').addEventListener('click', () => {
                 if (cryoRecords.length === 0) return showToast('目前沒有可匯出的凍管紀錄。', 'error');
-                const csv = '﻿' + [HEAD.join(','), ...exportRows().map(r => r.map(escapeCsvField).join(','))].join('
-');
+                const csv = '\uFEFF' + [HEAD.join(','), ...exportRows().map(r => r.map(escapeCsvField).join(','))].join('\r\n');
                 const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
                 const a = document.createElement('a');
                 a.href = url; a.download = '凍管紀錄.csv';
@@ -3684,9 +3683,7 @@
             });
             $('cryoCopyBtn').addEventListener('click', () => {
                 if (cryoRecords.length === 0) return showToast('目前沒有可複製的凍管紀錄。', 'error');
-                const clean = v => String(v ?? '').replace(/	/g, ' ').replace(/
-?
-/g, ' ');
+                const clean = v => String(v ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ');
                 const text = [HEAD.join('\t'), ...exportRows().map(r => r.map(clean).join('\t'))].join('\n');
                 const ta = document.createElement('textarea');
                 ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
@@ -3694,6 +3691,8 @@
                 try { document.execCommand('copy'); showToast('已複製表格！可直接貼上至 Google 試算表。'); }
                 catch (err) { showToast('複製失敗，請改用「匯出 CSV」功能。', 'error'); }
                 finally { document.body.removeChild(ta); }
+            });
+
             });
 
             window.addEventListener('storage', e => {
