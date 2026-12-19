@@ -1156,12 +1156,8 @@
             function viewSignup() {
                 render('申請帳號', '送出後需先驗證信箱，並由管理者核准才能使用。', `
                     <form id="signupForm" class="space-y-3" novalidate>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div><label class="block text-sm font-medium text-slate-700 mb-1" for="suName">姓名</label>
-                                <input id="suName" type="text" class="${inputCls}"></div>
-                            <div><label class="block text-sm font-medium text-slate-700 mb-1" for="suLab">所屬實驗室</label>
-                                <input id="suLab" type="text" placeholder="例如 A302" class="${inputCls}"></div>
-                        </div>
+                        <div><label class="block text-sm font-medium text-slate-700 mb-1" for="suName">姓名</label>
+                            <input id="suName" type="text" class="${inputCls}"></div>
                         <div><label class="block text-sm font-medium text-slate-700 mb-1" for="suEmail">電子郵件</label>
                             <input id="suEmail" type="email" autocomplete="username" class="${inputCls}"></div>
                         <div><label class="block text-sm font-medium text-slate-700 mb-1" for="suPw">密碼（至少 8 個字元）</label>
@@ -1171,20 +1167,19 @@
                         <button type="submit" class="${btnCls}">送出申請</button>
                     </form>
                     <p class="text-sm text-center"><button type="button" id="goLogin" class="${linkCls}">已有帳號？返回登入</button></p>`);
-                $('goLogin').onclick = () => viewLogin();
+                $('goLogin').onclick = viewLogin;
                 $('signupForm').onsubmit = async e => {
                     e.preventDefault();
-                    const name = $('suName').value.trim(), lab = $('suLab').value.trim();
+                    const name = $('suName').value.trim();
                     const email = $('suEmail').value.trim(), pw = $('suPw').value;
                     if (!name) return msg('請填寫姓名。');
-                    if (!lab) return msg('請填寫所屬實驗室。');
                     if (!email) return msg('請填寫電子郵件。');
                     if (pw.length < 8) return msg('密碼至少需要 8 個字元。');
                     if (pw !== $('suPw2').value) return msg('兩次輸入的密碼不一致。');
                     busy(e.target, true); msg('');
                     const { data, error } = await sb.auth.signUp({
                         email, password: pw,
-                        options: { data: { display_name: name, lab }, emailRedirectTo: location.origin + location.pathname }
+                        options: { data: { display_name: name, lab: '' }, emailRedirectTo: location.origin + location.pathname }
                     });
                     busy(e.target, false);
                     if (error) return msg(authError(error));
@@ -1456,17 +1451,27 @@
                         <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </button>
                     <div id="userMenu" class="hidden fixed sm:absolute right-3 sm:right-0 mt-2 w-56 max-w-[calc(100vw-1.5rem)] bg-white rounded-xl border border-slate-200 shadow-lg py-1 z-50 text-sm">
-                        <div class="px-3.5 py-2 border-b border-slate-100">
+                         <div class="px-3.5 py-2 border-b border-slate-100">
                             <p class="font-medium text-slate-800 truncate">${esc(name)}</p>
                             <p class="text-xs text-slate-500 truncate">${esc(myProfile.email)}</p>
                         </div>
+                        <button type="button" id="menuEditLab" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700">編輯實驗室</button>
                         ${isAdmin ? '<button type="button" id="menuAdmin" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700">使用者管理</button>' : ''}
                         <button type="button" id="menuLogout" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700">登出</button>
                     </div>`;
                 newBtn.parentNode.appendChild(wrap);
                 $('userMenuBtn').onclick = e => { e.stopPropagation(); $('userMenu').classList.toggle('hidden'); };
                 document.addEventListener('click', () => $('userMenu') && $('userMenu').classList.add('hidden'));
-                $('menuLogout').onclick = logout;
+                $('menuEditLab').onclick = async () => {
+                $('userMenu').classList.add('hidden');
+                    const nextLab = prompt('輸入你的實驗室名稱：', myProfile.lab || '');
+                    if (nextLab === null) return;
+                    const lab = nextLab.trim();
+                    const { error } = await sb.from('profiles').update({ lab }).eq('id', uid);
+                    if (error) return alert('更新失敗：' + error.message);
+                    myProfile.lab = lab;
+                    if (typeof showToast === 'function') showToast('已更新實驗室為：' + (lab || '未設定'));
+                };                
                 if (isAdmin) { $('menuAdmin').onclick = openAdmin; refreshPendingBadge(); }
             }
             async function refreshPendingBadge() {
@@ -1527,7 +1532,7 @@
                 el.textContent = text;
             }
             let userCache = [];
-            async function loadUsers() {
+                        async function loadUsers() {
                 const { data, error } = await sb.from('profiles').select('*').order('created_at');
                 if (error) return adminMsg('讀取使用者失敗：' + error.message);
                 const rank = { pending: 0, approved: 1, disabled: 2 };
@@ -1537,10 +1542,11 @@
                     const me = u.id === uid;
                     const btn = (act, label, cls) => `<button type="button" data-act="${act}" data-id="${esc(u.id)}" class="px-2.5 py-1 rounded-lg border text-xs font-medium transition ${cls}">${label}</button>`;
                     const green = 'border-emerald-300 text-emerald-700 hover:bg-emerald-50', gray = 'border-slate-300 text-slate-600 hover:bg-slate-50', red = 'border-rose-300 text-rose-700 hover:bg-rose-50', teal = 'border-teal-300 text-teal-700 hover:bg-teal-50';
+                    const editLabBtn = (u.id === uid || myProfile.role === 'admin') ? btn('editLab', '編輯實驗室', gray) : '';
                     let actions = '';
-                    if (u.status === 'pending') actions = btn('approve', '核准', green) + btn('disable', '拒絕', red);
-                    else if (u.status === 'disabled') actions = btn('approve', '重新啟用', green);
-                    else actions = (u.role === 'admin' ? btn('demote', '取消管理者', gray) : btn('promote', '設為管理者', teal)) + btn('disable', '停用', red);
+                    if (u.status === 'pending') actions = editLabBtn + btn('approve', '核准', green) + btn('disable', '拒絕', red);
+                    else if (u.status === 'disabled') actions = editLabBtn + btn('approve', '重新啟用', green);
+                    else actions = editLabBtn + (u.role === 'admin' ? btn('demote', '取消管理者', gray) : btn('promote', '設為管理者', teal)) + btn('disable', '停用', red);
                     return `<tr>
                         <td class="py-2.5 pr-3 font-medium text-slate-800">${esc(u.display_name || '—')}${me ? ' <span class="text-xs text-slate-400">（你）</span>' : ''}</td>
                         <td class="py-2.5 pr-3 text-slate-600">${esc(u.email)}</td>
@@ -1551,11 +1557,24 @@
                 }).join('') || '<tr><td colspan="6" class="py-6 text-center text-slate-400">尚無使用者</td></tr>';
                 refreshPendingBadge();
             }
+
             async function onAdminAction(e) {
                 const b = e.target.closest('button[data-act]'); if (!b) return;
                 const act = b.dataset.act, id = b.dataset.id;
                 const u = userCache.find(x => x.id === id); if (!u) return;
                 const who = u.display_name || u.email;
+                if (act === 'editLab') {
+                    const nextLab = prompt(`修改「${who}」的實驗室：`, u.lab || '');
+                    if (nextLab === null) return;
+                    const lab = nextLab.trim();
+                    b.disabled = true; adminMsg('');
+                    const { error } = await sb.from('profiles').update({ lab }).eq('id', id);
+                    b.disabled = false;
+                    if (error) return adminMsg(rpcError(error));
+                    adminMsg('已更新實驗室。', 'ok');
+                    if (id === uid) myProfile.lab = lab;
+                    return loadUsers();
+                }
                 const asks = {
                     approve: `確定要核准「${who}」使用本系統嗎？`,
                     disable: `確定要停用「${who}」嗎？對方將立即無法讀寫任何資料。`,
@@ -1575,7 +1594,7 @@
                 if (u.id === uid && (act === 'demote' || act === 'disable')) return location.reload();
                 loadUsers();
             }
-
+            
             // 回到分頁時，確認帳號仍然有效（被停用或降權時立即生效）
             let lastCheck = 0;
             document.addEventListener('visibilitychange', async () => {
