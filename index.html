@@ -1467,7 +1467,7 @@
                     const nextLab = prompt('輸入你的實驗室名稱：', myProfile.lab || '');
                     if (nextLab === null) return;
                     const lab = nextLab.trim();
-                    const { error } = await sb.from('profiles').update({ lab }).eq('id', uid);
+                    const { error } = await sb.from('profiles')const { error } = await sb.rpc('set_user_lab', { p_user: uid, p_lab: lab });
                     if (error) return alert('更新失敗：' + error.message);
                     myProfile.lab = lab;
                     if (typeof showToast === 'function') showToast('已更新實驗室為：' + (lab || '未設定'));
@@ -1568,7 +1568,7 @@
                     if (nextLab === null) return;
                     const lab = nextLab.trim();
                     b.disabled = true; adminMsg('');
-                    const { error } = await sb.from('profiles').update({ lab }).eq('id', id);
+                    const { error } = await sb.from('profiles').const { error } = await sb.rpc('set_user_lab', { p_user: id, p_lab: lab });
                     b.disabled = false;
                     if (error) return adminMsg(rpcError(error));
                     adminMsg('已更新實驗室。', 'ok');
