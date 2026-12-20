@@ -48,30 +48,26 @@
         body.locked > *:not(#authRoot):not(script):not(style) { display: none !important; }
         body:not(.locked) #authRoot { display: none !important; }
         #authRoot:empty { display: none !important; }
+    
+        /* ===== 手機版面修正：日期／時間欄位不超出欄位、表單不重疊 ===== */
+        input[type="date"], input[type="time"], input[type="datetime-local"] {
+            -webkit-appearance: none;
+            appearance: none;
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+            min-height: 2.5rem;
+            line-height: 1.25rem;
+            text-align: left;
+        }
+        input[type="date"]::-webkit-date-and-time-value,
+        input[type="time"]::-webkit-date-and-time-value { text-align: left; min-width: 0; }
+        .grid > *, form > div, form > label { min-width: 0; }
+        @media (max-width: 639px) {
+            #wbForm, #ln2Form { grid-template-columns: minmax(0, 1fr) !important; }
+            #wbForm > *, #ln2Form > * { grid-column: span 1 / span 1 !important; }
+        }
     </style>
-    <!-- 診斷用：程式發生錯誤時，直接在畫面頂端顯示錯誤訊息（點一下可關閉） -->
-    <script>
-        (function () {
-            function show(msg) {
-                var b = document.getElementById('errBanner');
-                if (!b) {
-                    b = document.createElement('div');
-                    b.id = 'errBanner';
-                    b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;background:#be123c;color:#fff;font:12px/1.5 sans-serif;padding:8px 12px;white-space:pre-wrap;word-break:break-all;cursor:pointer';
-                    b.onclick = function () { b.remove(); };
-                    document.documentElement.appendChild(b);
-                }
-                b.textContent = '⚠ 頁面發生錯誤（請截圖給開發者；點一下可關閉）\n' + msg;
-            }
-            window.addEventListener('error', function (e) {
-                if (/ResizeObserver/.test(e.message || '')) return;
-                show((e.message || '') + '  @' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ':' + e.colno);
-            });
-            window.addEventListener('unhandledrejection', function (e) {
-                show('Promise：' + ((e.reason && e.reason.message) || e.reason));
-            });
-        })();
-    </script>
     <!-- Supabase 用戶端（固定版本） -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -635,7 +631,6 @@
         <!-- 視圖五：凍管紀錄            -->
         <!-- ========================= -->
         <section id="cryoView" class="hidden space-y-5">
-            <div id="cryoDebug" class="text-[11px] leading-relaxed text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 break-all select-text">診斷版 build cryo-4 · 尚未點擊任何東西。請按一次「新增凍管」，再把這一行截圖。</div>
 
             <!-- 統計卡片 -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -769,7 +764,7 @@
 
                     <div>
                         <label for="labInput" class="block text-sm font-medium text-slate-700 mb-1">
-                            實驗室 <span class="text-rose-500">*</span>
+                            實驗室 <span class="text-rose-500">*</span> <span class="text-slate-400 font-normal">（單選）</span>
                         </label>
                         <input type="text" id="labInput" list="labOptionsList" required placeholder="選擇色標實驗室或自行輸入"
                             class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
@@ -1040,7 +1035,7 @@
                     </div>
                 </div>
                 <div>
-                    <label for="cryoLab" class="block text-sm font-medium text-slate-700 mb-1">擁有實驗室 <span class="text-rose-500">*</span></label>
+                    <label for="cryoLab" class="block text-sm font-medium text-slate-700 mb-1">擁有實驗室 <span class="text-rose-500">*</span> <span class="text-slate-400 font-normal">（單選）</span></label>
                     <input type="text" id="cryoLab" list="labOptionsList" placeholder="選擇色標實驗室或自行輸入" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
                 </div>
                 <div>
@@ -1537,7 +1532,7 @@
                             <form id="editLabForm" class="p-6 space-y-4" novalidate>
                                 <p id="editLabWho" class="text-xs text-slate-500"></p>
                                 <div>
-                                    <label for="editLabInput" class="block text-sm font-medium text-slate-700 mb-1">所屬實驗室</label>
+                                    <label for="editLabInput" class="block text-sm font-medium text-slate-700 mb-1">所屬實驗室 <span class="text-slate-400 font-normal">（單選，再點一次可取消）</span></label>
                                     <input type="text" id="editLabInput" list="labOptionsList" maxlength="80" placeholder="選擇色標實驗室或自行輸入"
                                         class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
                                 </div>
@@ -2391,7 +2386,7 @@
             }
 
             if (!lab) {
-                formError.textContent = '請輸入實驗室編號或名稱。';
+                formError.textContent = '請選擇實驗室。';
                 formError.classList.remove('hidden');
                 labInput.focus();
                 return;
@@ -3592,36 +3587,12 @@
             let cryoRecords = [];
             let editingCryoId = null;
 
-            function descEl(t) {
-                if (!t || !t.tagName) return '(無)';
-                var c = (typeof t.className === 'string' && t.className) ? '.' + t.className.trim().split(/\s+/).slice(0, 3).join('.') : '';
-                return t.tagName.toLowerCase() + (t.id ? '#' + t.id : '') + c;
-            }
-            function setDebug(text) { var d = document.getElementById('cryoDebug'); if (d) d.textContent = '診斷版 build cryo-4 · ' + text; }
-            document.addEventListener('click', function (e) {
-                if (!(e.target.closest && e.target.closest('#cryoView'))) return;
-                setDebug('點擊落在：' + descEl(e.target) + ' ｜ 是否命中「新增凍管」按鈕：' + (e.target.closest('#cryoNewBtn') ? '是' : '否'));
-            }, true);
-
             // 在整份程式最前面就綁定「新增凍管」：就算後面哪一行出錯，按鈕仍然有作用，且錯誤會顯示出來
             document.addEventListener('click', function (e) {
                 var btn = e.target.closest && e.target.closest('#cryoNewBtn');
                 if (!btn) return;
-                try {
-                    openCryoModal(null);
-                    setTimeout(function () {
-                        try {
-                            var m = document.getElementById('cryoModal');
-                            var cs = getComputedStyle(m), r = m.getBoundingClientRect();
-                            var mid = null; try { mid = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2); } catch (e3) { /* ignore */ }
-                            var dd = document.getElementById('cryoDebug');
-                            if (dd) dd.textContent += ' ｜ 彈窗 display=' + cs.display + '、尺寸=' + Math.round(r.width) + '×' + Math.round(r.height) +
-                                '、visibility=' + cs.visibility + '、z-index=' + cs.zIndex + ' ｜ 畫面正中央的元素：' + descEl(mid) + ' ｜ 視窗：' + window.innerWidth + '×' + window.innerHeight;
-                        } catch (e2) { /* ignore */ }
-                    }, 60);
-                }
+                try { openCryoModal(null); }
                 catch (err) {
-                    setDebug('開啟彈窗時發生錯誤：' + ((err && err.message) || err));
                     console.error(err);
                     showToast('開啟「新增凍管」視窗失敗：' + ((err && err.message) || err), 'error');
                 }
@@ -3837,6 +3808,88 @@
 
             loadCryo();
             window.addEventListener('DOMContentLoaded', renderCryo);
+        })();
+    </script>
+
+    <script type="text/plain" data-app-script>
+        // ============================
+        // 12. 實驗室單選選項（預約、凍管紀錄、編輯實驗室）
+        // ============================
+        (function () {
+            const nativeValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+            const groups = [];
+
+            function labNames(current) {
+                const names = labTags.map(t => t.name);
+                if (current && !names.includes(current)) names.push(current);   // 舊資料的實驗室名稱也保留可選
+                return names;
+            }
+
+            function enhance(input, opts) {
+                if (!input || input.dataset.labChips) return;
+                input.dataset.labChips = '1';
+                input.removeAttribute('required');
+                input.removeAttribute('list');
+                input.style.display = 'none';
+                input.tabIndex = -1;
+
+                const box = document.createElement('div');
+                box.className = 'flex flex-wrap gap-2';
+                box.setAttribute('role', 'radiogroup');
+                input.insertAdjacentElement('afterend', box);
+                const g = { input, box };
+
+                g.render = function () {
+                    const cur = nativeValue.get.call(input).trim();
+                    const names = labNames(cur);
+                    box.innerHTML = names.length ? names.map(n => {
+                        const t = getLabTheme(n);
+                        const on = n === cur;
+                        return `<button type="button" role="radio" aria-checked="${on}" data-lab="${escapeHtml(n)}"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-sm select-none ${t.chip} ${on ? 'ring-2 ring-offset-1 ring-slate-500' : ''}">
+                            <span class="w-4 h-4 shrink-0 rounded-full border border-slate-400 bg-white flex items-center justify-center">${on ? '<span class="w-2 h-2 rounded-full bg-slate-700"></span>' : ''}</span>
+                            <span>${escapeHtml(n)}</span></button>`;
+                    }).join('') : '<span class="text-xs text-slate-400">尚未設定實驗室，請先到「編輯色標與人員」新增。</span>';
+                };
+
+                box.addEventListener('click', e => {
+                    const b = e.target.closest('button[data-lab]');
+                    if (!b) return;
+                    const name = b.getAttribute('data-lab');
+                    const cur = nativeValue.get.call(input).trim();
+                    nativeValue.set.call(input, (cur === name && opts.clearable) ? '' : name);
+                    g.render();
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                    input.dispatchEvent(new Event('change', { bubbles: true }));
+                });
+
+                // 其他程式碼用 .value = '...' 設定實驗室時（例如開啟編輯、選到人員自動帶入），畫面同步更新
+                Object.defineProperty(input, 'value', {
+                    configurable: true,
+                    get() { return nativeValue.get.call(this); },
+                    set(v) { nativeValue.set.call(this, v); g.render(); }
+                });
+                const form = input.closest('form');
+                if (form) form.addEventListener('reset', () => setTimeout(g.render, 0));
+
+                groups.push(g);
+                g.render();
+            }
+
+            enhance(document.getElementById('labInput'), { clearable: false });
+            enhance(document.getElementById('cryoLab'), { clearable: false });
+
+            // 「編輯實驗室」視窗是第一次開啟時才建立，所以等它出現後再套用；允許再點一次取消（清除實驗室）
+            function tryEditLab() {
+                const el = document.getElementById('editLabInput');
+                if (el && !el.dataset.labChips) enhance(el, { clearable: true });
+            }
+            tryEditLab();
+            new MutationObserver(tryEditLab).observe(document.body, { childList: true });
+
+            // 實驗室名單（色標）被編輯後，選項同步更新
+            const _renderLabLegendBase2 = renderLabLegendAndOptions;
+            renderLabLegendAndOptions = function () { _renderLabLegendBase2(); groups.forEach(g => g.render()); };
         })();
     </script>
 
