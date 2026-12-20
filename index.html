@@ -1568,7 +1568,7 @@
                     if (nextLab === null) return;
                     const lab = nextLab.trim();
                     b.disabled = true; adminMsg('');
-                    const { error } = await sb.from('profiles').const { error } = await sb.rpc('set_user_lab', { p_user: id, p_lab: lab });
+                    const { error } = await sb.rpc('set_user_lab', { p_user: id, p_lab: lab });
                     b.disabled = false;
                     if (error) return adminMsg(rpcError(error));
                     adminMsg('已更新實驗室。', 'ok');
