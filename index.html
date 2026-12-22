@@ -3214,7 +3214,7 @@
             showToast('已記錄恆溫水槽清理，並同步顯示於日曆。');
         });
 
-        document.getElementById('ln2Form').addEventListener('submit', e => {
+             document.getElementById('ln2Form').addEventListener('submit', e => {
             e.preventDefault();
             const person = ln2Person.value;
             const heightVal = numOrNull(ln2Height.value);
@@ -3222,12 +3222,49 @@
             if (ln2Date.value > todayYMD()) { showToast('補加日期不可晚於今天。', 'error'); ln2Date.focus(); return; }
             if (!person || person === '__edit') { showToast('請選擇補加人員。', 'error'); ln2Person.focus(); return; }
             if (heightVal !== null && heightVal < 0) { showToast('液氮高度不可為負數。', 'error'); ln2Height.focus(); return; }
+
+            const nowIso = nowLocalInput();
+            const notesVal = ln2Notes.value.trim();
+
             ln2Logs.push({
                 id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
-                date: ln2Date.value, person,
+                date: ln2Date.value,
+                person,
                 heightCm: heightVal,
-                notes: ln2Notes.value.trim(), filledAt: nowLocalInput()
+                notes: notesVal,
+                filledAt: nowIso
             });
+            saveLn2();
+
+            // 若有填寫液氮高度，同步新增一筆至維護紀錄，以更新上方即時卡片與趨勢圖
+            if (heightVal !== null) {
+                const timePart = (ln2Date.value === todayYMD()) ? nowIso.slice(11, 16) : '23:59';
+                const labName = (typeof labOfPerson === 'function' ? labOfPerson(person) : '') || '';
+                maintLogs.push({
+                    id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                    recordTime: `${ln2Date.value}T${timePart}`,
+                    filledAt: nowIso,
+                    person,
+                    lab: labName,
+                    humidity: null,
+                    waterPct: null,
+                    ln2Cm: heightVal,
+                    notes: notesVal ? `補加液氮：${notesVal}` : '補加液氮'
+                });
+                saveMaint();
+                if (typeof window.renderMaint === 'function') window.renderMaint();
+            }
+
+            ln2Height.value = '';
+            ln2Notes.value = '';
+            resetLn2Date();
+            renderLn2Refill();
+            renderCalendar();
+            showToast(heightVal !== null
+                ? '已記錄液氮桶補加，並同步更新液氮高度與日曆。'
+                : '已記錄液氮桶補加，並同步顯示於日曆。');
+        });
+        
             saveLn2();
             ln2Height.value = '';
             ln2Notes.value = '';
