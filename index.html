@@ -109,7 +109,6 @@
     <!-- 主要內容區 -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
 
-
         <!-- ========================= -->
         <!-- 最上方：維護即時狀態         -->
         <!-- ========================= -->
@@ -316,7 +315,6 @@
         <!-- 視圖一：日曆（月曆）檢視    -->
         <!-- ========================= -->
         <section id="calendarView" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <!-- 月份導覽列 -->
             <div class="px-4 sm:px-6 py-4 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div class="flex items-center space-x-3">
                     <h2 id="calendarTitle" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">2026年 12月</h2>
@@ -326,7 +324,6 @@
                     </button>
                 </div>
 
-                <!-- 上個月 / 下個月切換 -->
                 <div class="flex items-center justify-between sm:justify-end gap-2">
                     <div class="flex items-center rounded-xl border border-slate-300 bg-white overflow-hidden">
                         <button type="button" id="prevMonthBtn" title="上個月"
@@ -345,12 +342,9 @@
                 </div>
             </div>
 
-            <!-- 實驗室標籤色圖例 -->
             <div class="px-4 sm:px-6 py-2.5 bg-white border-b border-slate-100 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600">
                 <span class="font-medium text-slate-400">實驗室色標：</span>
-                <div id="labLegendContainer" class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                    <!-- 由 JS 動態產生 -->
-                </div>
+                <div id="labLegendContainer" class="flex flex-wrap items-center gap-x-4 gap-y-1.5"></div>
                 <button type="button" id="openLabSettingsBtn"
                     class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 font-medium transition">
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -361,10 +355,8 @@
                 <span class="ml-auto text-slate-400 hidden sm:inline">點擊任意日期可快速預約 &bull; 點擊色塊檢視詳情</span>
             </div>
 
-            <!-- 月曆格線容器 -->
             <div class="overflow-x-auto custom-scrollbar">
                 <div class="min-w-[680px]">
-                    <!-- 星期標題列 -->
                     <div class="grid grid-cols-7 bg-slate-50 border-b border-slate-200 text-center text-xs font-semibold text-slate-600">
                         <div class="py-2.5 text-rose-500">週日</div>
                         <div class="py-2.5">週一</div>
@@ -374,11 +366,7 @@
                         <div class="py-2.5">週五</div>
                         <div class="py-2.5 text-teal-600">週六</div>
                     </div>
-
-                    <!-- 日期格子 -->
-                    <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-slate-200/80 bg-slate-100/40">
-                        <!-- 由 JS 動態產生 -->
-                    </div>
+                    <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-slate-200/80 bg-slate-100/40"></div>
                 </div>
             </div>
         </section>
@@ -393,7 +381,6 @@
                     <span id="listCountBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-200 text-slate-700">0</span>
                 </div>
 
-                <!-- 搜尋與排序 -->
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                     <div class="relative flex-grow sm:w-64">
                         <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -423,9 +410,7 @@
                             <th class="px-4 py-3.5 w-20 text-center">操作</th>
                         </tr>
                     </thead>
-                    <tbody id="recordsTableBody" class="divide-y divide-slate-200/80 text-sm text-slate-700">
-                        <!-- 動態產生 -->
-                    </tbody>
+                    <tbody id="recordsTableBody" class="divide-y divide-slate-200/80 text-sm text-slate-700"></tbody>
                 </table>
             </div>
 
@@ -442,8 +427,6 @@
         <!-- 視圖三：除濕機 / 液氮桶維護紀錄 -->
         <!-- ========================= -->
         <section id="maintView" class="hidden space-y-5">
-
-            <!-- 趨勢圖 -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
                 <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4">
                     <p class="text-sm font-semibold text-slate-700 mb-2">濕度趨勢 (%)</p>
@@ -459,7 +442,6 @@
                 </div>
             </div>
 
-            <!-- 紀錄列表 -->
             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                 <div class="px-4 sm:px-6 py-4 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div class="flex items-center space-x-2">
@@ -492,7 +474,6 @@
                 <div id="mEmpty" class="hidden py-10 px-4 text-center text-slate-500 text-sm">尚無維護紀錄，請從上方表單新增第一筆。</div>
             </div>
 
-            <!-- 恆溫水槽清理紀錄（僅日期） -->
             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                 <div class="px-4 sm:px-6 py-4 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div class="flex items-center space-x-2">
@@ -518,7 +499,6 @@
                 <div id="wbEmpty" class="hidden py-10 px-4 text-center text-slate-500 text-sm">尚無清理紀錄，請從最上方「恆溫水槽清理」新增。</div>
             </div>
 
-            <!-- 液氮桶補加液氮紀錄（僅日期） -->
             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                 <div class="px-4 sm:px-6 py-4 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div class="flex items-center space-x-2">
@@ -550,8 +530,6 @@
         <!-- 視圖四：報帳紀錄            -->
         <!-- ========================= -->
         <section id="expenseView" class="hidden space-y-5">
-
-            <!-- 統計卡片 -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4">
                     <p class="text-xs font-medium text-slate-500">全部</p>
@@ -627,12 +605,11 @@
                 <div id="expEmpty" class="hidden py-10 px-4 text-center text-slate-500 text-sm">尚無符合條件的報帳紀錄，請點擊「新增報帳」。</div>
             </div>
         </section>
+
         <!-- ========================= -->
         <!-- 視圖五：凍管紀錄            -->
         <!-- ========================= -->
         <section id="cryoView" class="hidden space-y-5">
-
-            <!-- 統計卡片 -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4">
                     <p class="text-xs font-medium text-slate-500">總凍管紀錄筆數</p>
@@ -705,9 +682,7 @@
         </div>
     </footer>
 
-    <!-- ========================= -->
-    <!-- Modal 1：新增預約表單彈窗   -->
-    <!-- ========================= -->
+    <!-- Modal 1：新增預約表單彈窗 -->
     <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
             <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
@@ -729,84 +704,52 @@
             <form id="bookingForm" class="p-6 space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="sm:col-span-1">
-                        <label for="bookingDate" class="block text-sm font-medium text-slate-700 mb-1">
-                            預約日期 <span class="text-rose-500">*</span>
-                        </label>
-                        <input type="date" id="bookingDate" required
-                            class="w-full min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
+                        <label for="bookingDate" class="block text-sm font-medium text-slate-700 mb-1">預約日期 <span class="text-rose-500">*</span></label>
+                        <input type="date" id="bookingDate" required class="w-full min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
                     </div>
-
                     <div>
-                        <label for="startTime" class="block text-sm font-medium text-slate-700 mb-1">
-                            開始時間 <span class="text-rose-500">*</span>
-                        </label>
-                        <input type="time" id="startTime" required value="09:00"
-                            class="w-full min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
+                        <label for="startTime" class="block text-sm font-medium text-slate-700 mb-1">開始時間 <span class="text-rose-500">*</span></label>
+                        <input type="time" id="startTime" required value="09:00" class="w-full min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
                     </div>
-
                     <div>
-                        <label for="endTime" class="block text-sm font-medium text-slate-700 mb-1">
-                            結束時間 <span class="text-rose-500">*</span>
-                        </label>
-                        <input type="time" id="endTime" required value="11:00"
-                            class="w-full min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
+                        <label for="endTime" class="block text-sm font-medium text-slate-700 mb-1">結束時間 <span class="text-rose-500">*</span></label>
+                        <input type="time" id="endTime" required value="11:00" class="w-full min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="personName" class="block text-sm font-medium text-slate-700 mb-1">
-                            人員 <span class="text-rose-500">*</span>
-                        </label>
-                        <input type="text" id="personName" placeholder="請輸入預約人員姓名"
-                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                        <label for="personName" class="block text-sm font-medium text-slate-700 mb-1">人員 <span class="text-rose-500">*</span></label>
+                        <input type="text" id="personName" placeholder="請輸入預約人員姓名" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
                     </div>
-
                     <div>
-                        <label for="labInput" class="block text-sm font-medium text-slate-700 mb-1">
-                            實驗室 <span class="text-rose-500">*</span> <span class="text-slate-400 font-normal">（單選）</span>
-                        </label>
-                        <input type="text" id="labInput" list="labOptionsList" required placeholder="選擇色標實驗室或自行輸入"
-                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
+                        <label for="labInput" class="block text-sm font-medium text-slate-700 mb-1">實驗室 <span class="text-rose-500">*</span> <span class="text-slate-400 font-normal">（單選）</span></label>
+                        <input type="text" id="labInput" list="labOptionsList" required placeholder="選擇色標實驗室或自行輸入" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
                         <datalist id="labOptionsList"></datalist>
                     </div>
                 </div>
 
                 <div>
-                    <label for="experimentContent" class="block text-sm font-medium text-slate-700 mb-1">
-                        操作實驗內容 <span class="text-rose-500">*</span>
-                    </label>
-                    <textarea id="experimentContent" rows="2" required placeholder="例如：HEK293T 細胞繼代培養、更換培養基、藥物處理等"
-                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 resize-none"></textarea>
+                    <label for="experimentContent" class="block text-sm font-medium text-slate-700 mb-1">操作實驗內容 <span class="text-rose-500">*</span></label>
+                    <textarea id="experimentContent" rows="2" required placeholder="例如：HEK293T 細胞繼代培養、更換培養基、藥物處理等" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 resize-none"></textarea>
                 </div>
 
                 <div>
-                    <label for="notes" class="block text-sm font-medium text-slate-700 mb-1">
-                        備註事項 <span class="text-slate-400 font-normal">（選填）</span>
-                    </label>
-                    <textarea id="notes" rows="2" placeholder="例如：需使用 BSC-1 無菌操作台、培養箱第 3 層等特殊需求"
-                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 resize-none"></textarea>
+                    <label for="notes" class="block text-sm font-medium text-slate-700 mb-1">備註事項 <span class="text-slate-400 font-normal">（選填）</span></label>
+                    <textarea id="notes" rows="2" placeholder="例如：需使用 BSC-1 無菌操作台、培養箱第 3 層等特殊需求" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 resize-none"></textarea>
                 </div>
 
                 <p id="formError" class="text-sm text-rose-600 font-medium hidden bg-rose-50 px-3 py-2 rounded-lg"></p>
 
                 <div class="flex items-center justify-end space-x-2.5 pt-2 border-t border-slate-100">
-                    <button type="button" id="cancelBookingBtn"
-                        class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-medium hover:bg-slate-50 transition">
-                        取消
-                    </button>
-                    <button type="submit"
-                        class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white text-sm font-semibold shadow-sm transition">
-                        確認新增預約
-                    </button>
+                    <button type="button" id="cancelBookingBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-medium hover:bg-slate-50 transition">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white text-sm font-semibold shadow-sm transition">確認新增預約</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ========================= -->
-    <!-- Modal 2：預約詳情彈窗       -->
-    <!-- ========================= -->
+    <!-- Modal 2：預約詳情彈窗 -->
     <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4">
         <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
             <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
@@ -817,28 +760,20 @@
                     </svg>
                 </button>
             </div>
-            <div id="detailContent" class="p-6 space-y-4 text-sm">
-                <!-- 由 JS 動態填入 -->
-            </div>
+            <div id="detailContent" class="p-6 space-y-4 text-sm"></div>
             <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-                <button type="button" id="detailDeleteBtn"
-                    class="px-3.5 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-sm font-semibold flex items-center space-x-1.5 transition">
+                <button type="button" id="detailDeleteBtn" class="px-3.5 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-sm font-semibold flex items-center space-x-1.5 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                     </svg>
                     <span>刪除此預約</span>
                 </button>
-                <button type="button" id="detailCloseBtn"
-                    class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium transition">
-                    關閉
-                </button>
+                <button type="button" id="detailCloseBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium transition">關閉</button>
             </div>
         </div>
     </div>
 
-    <!-- ========================= -->
-    <!-- Modal 3：刪除二次確認彈窗   -->
-    <!-- ========================= -->
+    <!-- Modal 3：刪除二次確認彈窗 -->
     <div id="deleteModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
             <div class="flex items-start space-x-3">
@@ -853,21 +788,13 @@
                 </div>
             </div>
             <div class="flex justify-end space-x-2 pt-2">
-                <button type="button" id="cancelDeleteBtn"
-                    class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 transition">
-                    取消
-                </button>
-                <button type="button" id="confirmDeleteBtn"
-                    class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">
-                    確認刪除
-                </button>
+                <button type="button" id="cancelDeleteBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 transition">取消</button>
+                <button type="button" id="confirmDeleteBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">確認刪除</button>
             </div>
         </div>
     </div>
 
-    <!-- ========================= -->
     <!-- Modal 4：編輯實驗室色標彈窗 -->
-    <!-- ========================= -->
     <div id="labSettingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
             <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
@@ -887,11 +814,8 @@
             </div>
             <div class="p-6 space-y-4">
                 <p class="text-xs text-slate-500">可自行修改實驗室名稱與顏色；下方人員名單供「預約人員」與「操作人」共用選取，並可指定所屬實驗室。</p>
-                <div id="labSettingsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1 custom-scrollbar">
-                    <!-- 由 JS 動態產生 -->
-                </div>
-                <button type="button" id="addLabBtn"
-                    class="w-full py-2 rounded-xl border border-dashed border-teal-400 text-teal-700 hover:bg-teal-50 text-sm font-semibold flex items-center justify-center space-x-1.5 transition">
+                <div id="labSettingsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1 custom-scrollbar"></div>
+                <button type="button" id="addLabBtn" class="w-full py-2 rounded-xl border border-dashed border-teal-400 text-teal-700 hover:bg-teal-50 text-sm font-semibold flex items-center justify-center space-x-1.5 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                     </svg>
@@ -904,21 +828,12 @@
                         <p class="text-xs text-slate-500 mt-0.5">預約人員、今日確認操作人、快速記錄填寫人都從這裡選取；選到人員會自動帶入所屬實驗室。</p>
                     </div>
                     <div id="peopleSettingsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1 custom-scrollbar"></div>
-                    <button type="button" id="addPersonBtn"
-                        class="w-full py-2 rounded-xl border border-dashed border-teal-400 text-teal-700 hover:bg-teal-50 text-sm font-semibold transition">
-                        ＋ 新增人員
-                    </button>
+                    <button type="button" id="addPersonBtn" class="w-full py-2 rounded-xl border border-dashed border-teal-400 text-teal-700 hover:bg-teal-50 text-sm font-semibold transition">＋ 新增人員</button>
                 </div>
             </div>
             <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end space-x-2">
-                <button type="button" id="cancelLabSettingsBtn"
-                    class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-medium hover:bg-slate-50 transition">
-                    取消
-                </button>
-                <button type="button" id="saveLabSettingsBtn"
-                    class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition">
-                    儲存設定
-                </button>
+                <button type="button" id="cancelLabSettingsBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-medium hover:bg-slate-50 transition">取消</button>
+                <button type="button" id="saveLabSettingsBtn" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition">儲存設定</button>
             </div>
         </div>
     </div>
@@ -926,9 +841,7 @@
     <!-- 吐司通知容器 -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- ========================= -->
-    <!-- Modal：新增 / 編輯報帳       -->
-    <!-- ========================= -->
+    <!-- Modal：新增 / 編輯報帳 -->
     <div id="expModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
             <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
@@ -979,9 +892,7 @@
         </div>
     </div>
 
-    <!-- ========================= -->
-    <!-- Modal：編輯廠商 / 種類選項   -->
-    <!-- ========================= -->
+    <!-- Modal：編輯廠商 / 種類選項 -->
     <div id="expOptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
             <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
@@ -1012,9 +923,7 @@
         </div>
     </div>
 
-    <!-- ========================= -->
-    <!-- Modal：新增 / 編輯凍管紀錄   -->
-    <!-- ========================= -->
+    <!-- Modal：新增 / 編輯凍管紀錄 -->
     <div id="cryoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
             <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
@@ -1059,15 +968,10 @@
         // =====================================================
         // 登入閘門 + 雲端同步 + 使用者管理（Supabase）
         // =====================================================
-        // ★ 請把下面兩行換成你自己的 Supabase 專案資料
-        //   （Supabase 後台 → Project Settings → API）
-        //   anon public key 設計上就是公開的，真正的防線是資料庫的 RLS 規則，
-        //   絕對不要把 service_role key 放進來。
         const SUPABASE_URL = 'https://mfjbynhqpknypkbpygpu.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_MhtYXjOGNZXCbposBCkvgQ_3ELnLWWA';  // 填入 sb_publishable_ 開頭的 Publishable key（舊專案的 anon key 也可用）
+        const SUPABASE_ANON_KEY = 'sb_publishable_MhtYXjOGNZXCbposBCkvgQ_3ELnLWWA';
 
         (function () {
-            // 需要同步到雲端的資料（其餘如「上次選的姓名」只留在本機）
             const SHARED = {
                 'cell_room_bookings_calendar_v1': 'array',
                 'cell_room_labs_config_v1': 'array',
@@ -1092,7 +996,6 @@
             function clearShared() { Object.keys(SHARED).forEach(k => origRemove.call(localStorage, k)); }
             function clearAllLocal() { clearShared(); LOCAL_ONLY.forEach(k => origRemove.call(localStorage, k)); }
 
-            // ---------- 畫面：登入相關 ----------
             const inputCls = 'w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white';
             const btnCls = 'w-full px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white text-sm font-semibold shadow-sm transition disabled:opacity-60';
             const linkCls = 'text-teal-700 hover:underline font-medium';
@@ -1273,7 +1176,6 @@
                 $('erLogout').onclick = logout;
             }
 
-            // ---------- 啟動 ----------
             const configured = !/YOUR-/.test(SUPABASE_URL + SUPABASE_ANON_KEY) && window.supabase;
             if (!configured) { viewSetup(); return; }
 
@@ -1319,7 +1221,6 @@
                 if (data.session) onSession(data.session); else { clearAllLocal(); viewLogin(); }
             }
 
-            // ---------- 雲端資料 → 本機（登入後、App 啟動前）----------
             async function hydrate() {
                 const rows = [];
                 for (let from = 0; ; from += 1000) {
@@ -1342,7 +1243,6 @@
                 });
             }
 
-            // ---------- 本機寫入 → 雲端（只送出有變動的那幾筆）----------
             function hash(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return 'h' + (h >>> 0).toString(36); }
             function toMap(kind, json) {
                 const map = new Map();
@@ -1428,7 +1328,6 @@
                 };
             }
 
-            // ---------- 即時通知 ----------
             function showFreshBanner() {
                 if ($('freshBanner')) return;
                 const b = document.createElement('div');
@@ -1453,7 +1352,6 @@
                     .subscribe();
             }
 
-            // ---------- 登入後的介面：使用者選單、管理面板 ----------
             function injectHeader() {
                 const pill = document.querySelector('#syncPill');
                 if (pill) { pill.onclick = () => { if (syncFailed) flush(); }; }
@@ -1533,8 +1431,7 @@
                                 <p id="editLabWho" class="text-xs text-slate-500"></p>
                                 <div>
                                     <label for="editLabInput" class="block text-sm font-medium text-slate-700 mb-1">所屬實驗室 <span class="text-slate-400 font-normal">（單選，再點一次可取消）</span></label>
-                                    <input type="text" id="editLabInput" list="labOptionsList" maxlength="80" placeholder="選擇色標實驗室或自行輸入"
-                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
+                                    <input type="text" id="editLabInput" list="labOptionsList" maxlength="80" placeholder="選擇色標實驗室或自行輸入" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 bg-white">
                                 </div>
                                 <p id="editLabErr" class="hidden text-sm text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
                                 <div class="flex items-center justify-end space-x-2 pt-2 border-t border-slate-100">
@@ -1620,7 +1517,7 @@
                 el.textContent = text;
             }
             let userCache = [];
-                        async function loadUsers() {
+            async function loadUsers() {
                 const { data, error } = await sb.from('profiles').select('*').order('created_at');
                 if (error) return adminMsg('讀取使用者失敗：' + error.message);
                 const rank = { pending: 0, approved: 1, disabled: 2 };
@@ -1651,10 +1548,7 @@
                 const act = b.dataset.act, id = b.dataset.id;
                 const u = userCache.find(x => x.id === id); if (!u) return;
                 const who = u.display_name || u.email;
-                if (act === 'editLab') {
-                    openEditLabModal(id, who, u.lab || '');
-                    return;
-                }
+                if (act === 'editLab') { openEditLabModal(id, who, u.lab || ''); return; }
                 const asks = {
                     approve: `確定要核准「${who}」使用本系統嗎？`,
                     disable: `確定要停用「${who}」嗎？對方將立即無法讀寫任何資料。`,
@@ -1674,8 +1568,7 @@
                 if (u.id === uid && (act === 'demote' || act === 'disable')) return location.reload();
                 loadUsers();
             }
-            
-            // 回到分頁時，確認帳號仍然有效（被停用或降權時立即生效）
+
             let lastCheck = 0;
             document.addEventListener('visibilitychange', async () => {
                 if (document.visibilityState !== 'visible' || !started || Date.now() - lastCheck < 30000) return;
@@ -1686,7 +1579,6 @@
                 else if (data.role !== myProfile.role) location.reload();
             });
 
-            // ---------- 啟動 App ----------
             async function startApp() {
                 viewLoading('載入資料中…');
                 try { await hydrate(); } catch (e) { return viewError('讀取雲端資料失敗：' + (e.message || e)); }
@@ -1696,14 +1588,13 @@
                 subscribeRealtime();
                 document.body.classList.remove('locked');
                 authRoot.innerHTML = '';
-                authRoot.style.display = 'none';   // 登入容器不再佔位，避免頁面上方出現空白
-                // 依序執行原本的程式
+                authRoot.style.display = 'none';
                 document.querySelectorAll('script[data-app-script]').forEach(src => {
                     const s = document.createElement('script');
                     s.textContent = src.textContent;
                     document.body.appendChild(s);
                 });
-                                window.dispatchEvent(new Event('DOMContentLoaded'));
+                window.dispatchEvent(new Event('DOMContentLoaded'));
 
                 // 自動將登入者姓名帶入人員名單並預設選取
                 const loginName = String((myProfile && myProfile.display_name) || '').trim();
@@ -1785,34 +1676,24 @@
                         return;
                     }
                 }
-            } catch (err) {
-                console.error('讀取 labTags 失敗:', err);
-            }
+            } catch (err) { console.error('讀取 labTags 失敗:', err); }
             labTags = getDefaultLabs();
             saveLabs();
         }
-
         function saveLabs() {
-            try {
-                localStorage.setItem(LABS_STORAGE_KEY, JSON.stringify(labTags));
-            } catch (err) {
-                console.error('儲存 labTags 失敗:', err);
-            }
+            try { localStorage.setItem(LABS_STORAGE_KEY, JSON.stringify(labTags)); }
+            catch (err) { console.error('儲存 labTags 失敗:', err); }
         }
-
         function getColorPreset(colorId) {
             return COLOR_OPTIONS.find(c => c.id === colorId) || COLOR_OPTIONS[COLOR_OPTIONS.length - 1];
         }
-
         function getTodayStr() {
             const now = new Date();
             return formatDateYMD(now.getFullYear(), now.getMonth() + 1, now.getDate());
         }
-
         function formatDateYMD(year, month1Based, day) {
             return `${year}-${String(month1Based).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         }
-
         function getLabTheme(labName) {
             const target = String(labName || '').trim().toLowerCase();
             if (target) {
@@ -1824,119 +1705,55 @@
             }
             return getColorPreset('slate');
         }
-
         function getLabShortName(labName) {
             return labName.split(' ')[0] || labName.slice(0, 6);
         }
-
         function getDefaultData() {
             const now = new Date();
-            const y = now.getFullYear();
-            const m = now.getMonth() + 1;
-            const dToday = now.getDate();
-
-            const safeDay = (offset) => {
-                const maxDay = new Date(y, m, 0).getDate();
-                return Math.min(Math.max(1, dToday + offset), maxDay);
-            };
-
+            const y = now.getFullYear(), m = now.getMonth() + 1, dToday = now.getDate();
+            const safeDay = (offset) => Math.min(Math.max(1, dToday + offset), new Date(y, m, 0).getDate());
             return [
-                {
-                    id: 'demo-1',
-                    date: formatDateYMD(y, m, safeDay(-2)),
-                    startTime: '09:00',
-                    endTime: '11:30',
-                    person: '王小明',
-                    lab: 'A302 分子生物實驗室',
-                    content: 'HEK293T 細胞繼代培養與更換培養基',
-                    notes: '需使用 BSC-1 無菌操作台，預計使用 CO2 培養箱第 2 層'
-                },
-                {
-                    id: 'demo-2',
-                    date: formatDateYMD(y, m, dToday),
-                    startTime: '09:30',
-                    endTime: '11:00',
-                    person: '陳雅婷',
-                    lab: 'B205 細胞治療研究室',
-                    content: '腫瘤細胞株藥物敏感度測試 (MTT assay 前置鋪盤)',
-                    notes: '已完成離心機預約，結束後會以 75% 酒精與 UV 消毒'
-                },
-                {
-                    id: 'demo-3',
-                    date: formatDateYMD(y, m, dToday),
-                    startTime: '14:00',
-                    endTime: '16:30',
-                    person: '林建宏',
-                    lab: 'C108 免疫學實驗室',
-                    content: 'T 細胞活化與細胞激素釋放分析',
-                    notes: '需自備特製培養液，使用 BSC-2'
-                },
-                {
-                    id: 'demo-4',
-                    date: formatDateYMD(y, m, safeDay(3)),
-                    startTime: '13:30',
-                    endTime: '15:30',
-                    person: '張書瑋',
-                    lab: 'D401 腫瘤生物實驗室',
-                    content: 'MDA-MB-231 細胞凍存與液態氮入庫盤點',
-                    notes: '請協助保留冷凍盒位置'
-                }
+                { id: 'demo-1', date: formatDateYMD(y, m, safeDay(-2)), startTime: '09:00', endTime: '11:30', person: '王小明', lab: 'A302 分子生物實驗室', content: 'HEK293T 細胞繼代培養與更換培養基', notes: '需使用 BSC-1 無菌操作台，預計使用 CO2 培養箱第 2 層' },
+                { id: 'demo-2', date: formatDateYMD(y, m, dToday), startTime: '09:30', endTime: '11:00', person: '陳雅婷', lab: 'B205 細胞治療研究室', content: '腫瘤細胞株藥物敏感度測試 (MTT assay 前置鋪盤)', notes: '已完成離心機預約，結束後會以 75% 酒精與 UV 消毒' },
+                { id: 'demo-3', date: formatDateYMD(y, m, dToday), startTime: '14:00', endTime: '16:30', person: '林建宏', lab: 'C108 免疫學實驗室', content: 'T 細胞活化與細胞激素釋放分析', notes: '需自備特製培養液，使用 BSC-2' },
+                { id: 'demo-4', date: formatDateYMD(y, m, safeDay(3)), startTime: '13:30', endTime: '15:30', person: '張書瑋', lab: 'D401 腫瘤生物實驗室', content: 'MDA-MB-231 細胞凍存與液態氮入庫盤點', notes: '請協助保留冷凍盒位置' }
             ];
         }
 
         const todayObj = new Date();
-        let currentYear = todayObj.getFullYear();
-        let currentMonth = todayObj.getMonth();
-        let activeView = 'calendar';
-        let bookings = [];
-        let activeDetailId = null;
-        let pendingDeleteId = null;
+        let currentYear = todayObj.getFullYear(), currentMonth = todayObj.getMonth();
+        let activeView = 'calendar', bookings = [], activeDetailId = null, pendingDeleteId = null;
 
         function loadBookings() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) {
-                        bookings = parsed;
-                        return;
-                    }
+                    if (Array.isArray(parsed)) { bookings = parsed; return; }
                 }
-            } catch (err) {
-                console.error('讀取 localStorage 失敗:', err);
-            }
+            } catch (err) { console.error('讀取 localStorage 失敗:', err); }
             bookings = getDefaultData();
             saveBookings();
         }
-
         function saveBookings() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
-            } catch (err) {
-                console.error('儲存 localStorage 失敗:', err);
-            }
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings)); }
+            catch (err) { console.error('儲存 localStorage 失敗:', err); }
         }
 
-        // ============================
-        // 2. DOM 參考
-        // ============================
         const tabCalendar = document.getElementById('tabCalendar');
         const tabList = document.getElementById('tabList');
         const calendarView = document.getElementById('calendarView');
         const listView = document.getElementById('listView');
-
         const calendarTitle = document.getElementById('calendarTitle');
         const calendarGrid = document.getElementById('calendarGrid');
         const prevMonthBtn = document.getElementById('prevMonthBtn');
         const nextMonthBtn = document.getElementById('nextMonthBtn');
         const todayBtn = document.getElementById('todayBtn');
-
         const searchInput = document.getElementById('searchInput');
         const sortOrderSelect = document.getElementById('sortOrderSelect');
         const recordsTableBody = document.getElementById('recordsTableBody');
         const emptyState = document.getElementById('emptyState');
         const listCountBadge = document.getElementById('listCountBadge');
-
         const bookingModal = document.getElementById('bookingModal');
         const bookingForm = document.getElementById('bookingForm');
         const bookingDateInput = document.getElementById('bookingDate');
@@ -1947,11 +1764,9 @@
         const experimentContentInput = document.getElementById('experimentContent');
         const notesInput = document.getElementById('notes');
         const formError = document.getElementById('formError');
-
         const detailModal = document.getElementById('detailModal');
         const detailContent = document.getElementById('detailContent');
         const detailDeleteBtn = document.getElementById('detailDeleteBtn');
-
         const deleteModal = document.getElementById('deleteModal');
         const toastContainer = document.getElementById('toastContainer');
         const labLegendContainer = document.getElementById('labLegendContainer');
@@ -1959,30 +1774,21 @@
         const labSettingsModal = document.getElementById('labSettingsModal');
         const labSettingsList = document.getElementById('labSettingsList');
 
-        // ============================
-        // 3. 工具函式
-        // ============================
         function escapeHtml(text) {
             if (text === null || text === undefined) return '';
             const div = document.createElement('div');
             div.textContent = String(text);
             return div.innerHTML;
         }
-
         function formatBookingTime(item) {
-            const datePart = String(item.date || '').replace(/-/g, '/');
-            return `${datePart} ${item.startTime}-${item.endTime}`;
+            return `${String(item.date || '').replace(/-/g, '/')} ${item.startTime}-${item.endTime}`;
         }
-
         function showToast(message, type = 'success') {
             const toast = document.createElement('div');
-            const bgClass = type === 'error'
-                ? 'bg-rose-600 text-white'
-                : (type === 'info' ? 'bg-slate-800 text-white' : 'bg-teal-700 text-white');
+            const bgClass = type === 'error' ? 'bg-rose-600 text-white' : (type === 'info' ? 'bg-slate-800 text-white' : 'bg-teal-700 text-white');
             toast.className = `${bgClass} px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center space-x-2 toast-enter pointer-events-auto`;
             toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
             toastContainer.appendChild(toast);
-
             setTimeout(() => {
                 toast.classList.remove('toast-enter');
                 toast.classList.add('toast-exit');
@@ -1990,321 +1796,131 @@
             }, 2800);
         }
 
-        // ============================
-        // 4. 畫面渲染（日曆、列表）
-        // ============================
         function renderCalendar() {
             calendarTitle.textContent = `${currentYear}年 ${currentMonth + 1}月`;
-
             const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
             const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
             const daysInPrevMonth = new Date(currentYear, currentMonth, 0).getDate();
             const todayStr = getTodayStr();
 
             const bookingsByDate = {};
-            bookings.forEach(item => {
-                if (!bookingsByDate[item.date]) bookingsByDate[item.date] = [];
-                bookingsByDate[item.date].push(item);
-            });
-            Object.values(bookingsByDate).forEach(list => {
-                list.sort((a, b) => a.startTime.localeCompare(b.startTime));
-            });
+            bookings.forEach(item => { (bookingsByDate[item.date] = bookingsByDate[item.date] || []).push(item); });
+            Object.values(bookingsByDate).forEach(list => list.sort((a, b) => a.startTime.localeCompare(b.startTime)));
 
             const wbByDate = {};
-            wbLogs.forEach(item => {
-                if (!wbByDate[item.date]) wbByDate[item.date] = [];
-                wbByDate[item.date].push(item);
-            });
+            wbLogs.forEach(item => { (wbByDate[item.date] = wbByDate[item.date] || []).push(item); });
 
             const ln2ByDate = {};
-            ln2Logs.forEach(item => {
-                if (!ln2ByDate[item.date]) ln2ByDate[item.date] = [];
-                ln2ByDate[item.date].push(item);
-            });
+            ln2Logs.forEach(item => { (ln2ByDate[item.date] = ln2ByDate[item.date] || []).push(item); });
 
             const totalCells = Math.ceil((firstDayOfMonth + daysInMonth) / 7) * 7;
             let html = '';
-
             for (let i = 0; i < totalCells; i++) {
-                let cellYear = currentYear;
-                let cellMonth = currentMonth + 1;
-                let cellDay = 0;
-                let isCurrentMonth = true;
-
+                let cellYear = currentYear, cellMonth = currentMonth + 1, cellDay = 0, isCurrentMonth = true;
                 if (i < firstDayOfMonth) {
                     isCurrentMonth = false;
                     cellDay = daysInPrevMonth - firstDayOfMonth + i + 1;
-                    if (currentMonth === 0) {
-                        cellYear = currentYear - 1;
-                        cellMonth = 12;
-                    } else {
-                        cellMonth = currentMonth;
-                    }
+                    cellMonth = currentMonth === 0 ? (cellYear--, 12) : currentMonth;
                 } else if (i >= firstDayOfMonth + daysInMonth) {
                     isCurrentMonth = false;
                     cellDay = i - (firstDayOfMonth + daysInMonth) + 1;
-                    if (currentMonth === 11) {
-                        cellYear = currentYear + 1;
-                        cellMonth = 1;
-                    } else {
-                        cellMonth = currentMonth + 2;
-                    }
+                    cellMonth = currentMonth === 11 ? (cellYear++, 1) : currentMonth + 2;
                 } else {
                     cellDay = i - firstDayOfMonth + 1;
                 }
-
                 const dateStr = formatDateYMD(cellYear, cellMonth, cellDay);
                 const isToday = dateStr === todayStr;
                 const dayEvents = bookingsByDate[dateStr] || [];
                 const dayWbs = wbByDate[dateStr] || [];
                 const dayLn2s = ln2ByDate[dateStr] || [];
-
                 const cellBg = isCurrentMonth ? 'bg-white hover:bg-teal-50/30' : 'bg-slate-50/80 text-slate-400';
-                const dayNumClass = isToday
-                    ? 'w-7 h-7 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center shadow-sm'
-                    : (isCurrentMonth ? 'font-semibold text-slate-700' : 'font-normal text-slate-400');
+                const dayNumClass = isToday ? 'w-7 h-7 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center shadow-sm' : (isCurrentMonth ? 'font-semibold text-slate-700' : 'font-normal text-slate-400');
 
                 const eventsHtml = dayEvents.map(ev => {
                     const theme = getLabTheme(ev.lab);
-                    const shortLab = getLabShortName(ev.lab);
-                    return `
-                        <button type="button"
-                            onclick="event.stopPropagation(); openDetailModal('${escapeHtml(ev.id)}')"
-                            title="${escapeHtml(ev.startTime)}-${escapeHtml(ev.endTime)} ${escapeHtml(ev.person)} (${escapeHtml(ev.lab)})"
-                            class="w-full text-left px-1.5 py-1 rounded-md border text-[11px] leading-tight transition shadow-[0_1px_1px_rgba(0,0,0,0.02)] ${theme.chip}">
-                            <div class="flex items-center gap-1 truncate font-semibold">
-                                <span class="w-1.5 h-1.5 rounded-full shrink-0 ${theme.dot}"></span>
-                                <span>${escapeHtml(ev.startTime)}</span>
-                                <span class="truncate font-medium">${escapeHtml(ev.person)}</span>
-                            </div>
-                            <div class="text-[10px] opacity-80 truncate pl-2.5">${escapeHtml(shortLab)}</div>
-                        </button>
-                    `;
+                    return `<button type="button" onclick="event.stopPropagation(); openDetailModal('${escapeHtml(ev.id)}')" class="w-full text-left px-1.5 py-1 rounded-md border text-[11px] leading-tight transition ${theme.chip}">
+                        <div class="flex items-center gap-1 truncate font-semibold"><span class="w-1.5 h-1.5 rounded-full shrink-0 ${theme.dot}"></span><span>${escapeHtml(ev.startTime)}</span><span class="truncate font-medium">${escapeHtml(ev.person)}</span></div>
+                        <div class="text-[10px] opacity-80 truncate pl-2.5">${escapeHtml(getLabShortName(ev.lab))}</div></button>`;
                 }).join('');
 
-                const wbHtml = dayWbs.map(wb => `
-                    <div onclick="event.stopPropagation(); switchView('maint');"
-                        title="恆溫水槽清理：${escapeHtml(wb.person)}${wb.notes ? ' (' + escapeHtml(wb.notes) + ')' : ''}"
-                        class="w-full text-left px-1.5 py-0.5 rounded-md border text-[10px] leading-tight bg-cyan-50 text-cyan-800 border-cyan-200 hover:bg-cyan-100 cursor-pointer transition flex items-center gap-1 truncate">
-                        <span>💧</span>
-                        <span class="truncate font-medium">水槽清理 (${escapeHtml(wb.person)})</span>
-                    </div>
-                `).join('');
+                const wbHtml = dayWbs.map(wb => `<div onclick="event.stopPropagation(); switchView('maint');" class="w-full text-left px-1.5 py-0.5 rounded-md border text-[10px] leading-tight bg-cyan-50 text-cyan-800 border-cyan-200 hover:bg-cyan-100 cursor-pointer transition flex items-center gap-1 truncate"><span>💧</span><span class="truncate font-medium">水槽清理 (${escapeHtml(wb.person)})</span></div>`).join('');
+                const ln2Html = dayLn2s.map(ln => `<div onclick="event.stopPropagation(); switchView('maint');" class="w-full text-left px-1.5 py-0.5 rounded-md border text-[10px] leading-tight bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100 cursor-pointer transition flex items-center gap-1 truncate"><span>❄️</span><span class="truncate font-medium">補加液氮 (${escapeHtml(ln.person)}${ln.heightCm !== null && ln.heightCm !== undefined ? ' ' + escapeHtml(ln.heightCm) + 'cm' : ''})</span></div>`).join('');
 
-                const ln2Html = dayLn2s.map(ln => `
-                    <div onclick="event.stopPropagation(); switchView('maint');"
-                        title="液氮桶補加：${escapeHtml(ln.person)}${ln.heightCm !== null && ln.heightCm !== undefined ? ' · ' + escapeHtml(ln.heightCm) + 'cm' : ''}${ln.notes ? ' (' + escapeHtml(ln.notes) + ')' : ''}"
-                        class="w-full text-left px-1.5 py-0.5 rounded-md border text-[10px] leading-tight bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100 cursor-pointer transition flex items-center gap-1 truncate">
-                        <span>❄️</span>
-                        <span class="truncate font-medium">補加液氮 (${escapeHtml(ln.person)}${ln.heightCm !== null && ln.heightCm !== undefined ? ' ' + escapeHtml(ln.heightCm) + 'cm' : ''})</span>
-                    </div>
-                `).join('');
-
-                html += `
-                    <div onclick="openBookingModal('${dateStr}')"
-                        class="group min-h-[112px] sm:min-h-[126px] p-1.5 sm:p-2 flex flex-col cursor-pointer transition ${cellBg}">
-                        <div class="flex items-center justify-between mb-1.5">
-                            <span class="text-xs sm:text-sm ${dayNumClass}">${cellDay}</span>
-                            <span class="opacity-0 group-hover:opacity-100 text-teal-600 hover:bg-teal-100 rounded p-0.5 transition" title="新增預約">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                                </svg>
-                            </span>
-                        </div>
-                        <div class="space-y-1 flex-grow overflow-y-auto max-h-[100px] custom-scrollbar pr-0.5">
-                            ${eventsHtml}
-                            ${wbHtml}
-                            ${ln2Html}
-                        </div>
-                    </div>
-                `;
+                html += `<div onclick="openBookingModal('${dateStr}')" class="group min-h-[112px] sm:min-h-[126px] p-1.5 sm:p-2 flex flex-col cursor-pointer transition ${cellBg}">
+                    <div class="flex items-center justify-between mb-1.5"><span class="text-xs sm:text-sm ${dayNumClass}">${cellDay}</span></div>
+                    <div class="space-y-1 flex-grow overflow-y-auto max-h-[100px] custom-scrollbar pr-0.5">${eventsHtml}${wbHtml}${ln2Html}</div></div>`;
             }
-
             calendarGrid.innerHTML = html;
         }
 
         function renderList() {
             const keyword = searchInput.value.trim().toLowerCase();
             const order = sortOrderSelect.value;
-
-            let filtered = bookings.filter(item => {
-                if (!keyword) return true;
-                return [
-                    item.date,
-                    item.startTime,
-                    item.endTime,
-                    item.person,
-                    item.lab,
-                    item.content,
-                    item.notes
-                ].some(val => String(val || '').toLowerCase().includes(keyword));
-            });
-
-            filtered.sort((a, b) => {
-                const keyA = `${a.date} ${a.startTime}`;
-                const keyB = `${b.date} ${b.startTime}`;
-                return order === 'asc' ? keyA.localeCompare(keyB) : keyB.localeCompare(keyA);
-            });
-
+            let filtered = bookings.filter(item => !keyword || [item.date, item.startTime, item.endTime, item.person, item.lab, item.content, item.notes].some(val => String(val || '').toLowerCase().includes(keyword)));
+            filtered.sort((a, b) => order === 'asc' ? `${a.date} ${a.startTime}`.localeCompare(`${b.date} ${b.startTime}`) : `${b.date} ${b.startTime}`.localeCompare(`${a.date} ${a.startTime}`));
             listCountBadge.textContent = filtered.length;
-
-            if (filtered.length === 0) {
-                recordsTableBody.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
+            if (filtered.length === 0) { recordsTableBody.innerHTML = ''; emptyState.classList.remove('hidden'); return; }
             emptyState.classList.add('hidden');
             recordsTableBody.innerHTML = filtered.map(item => {
                 const theme = getLabTheme(item.lab);
-                return `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="px-6 py-3.5 whitespace-nowrap">
-                            <div class="font-semibold text-slate-900">${escapeHtml(String(item.date || '').replace(/-/g, '/'))}</div>
-                            <div class="text-xs text-teal-600 font-medium">${escapeHtml(item.startTime)} - ${escapeHtml(item.endTime)}</div>
-                        </td>
-                        <td class="px-4 py-3.5 font-medium text-slate-800 whitespace-nowrap">${escapeHtml(item.person)}</td>
-                        <td class="px-4 py-3.5">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-medium ${theme.badge}">
-                                <span class="w-1.5 h-1.5 rounded-full ${theme.dot}"></span>
-                                ${escapeHtml(item.lab)}
-                            </span>
-                        </td>
-                        <td class="px-4 py-3.5 text-slate-700">${escapeHtml(item.content)}</td>
-                        <td class="px-4 py-3.5 text-slate-500 text-xs">${item.notes ? escapeHtml(item.notes) : '<span class="text-slate-300">—</span>'}</td>
-                        <td class="px-4 py-3.5 text-center whitespace-nowrap">
-                            <button type="button" onclick="openDeleteModal('${escapeHtml(item.id)}')" title="刪除"
-                                class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                </svg>
-                            </button>
-                        </td>
-                    </tr>
-                `;
+                return `<tr class="hover:bg-slate-50/80 transition">
+                    <td class="px-6 py-3.5 whitespace-nowrap"><div class="font-semibold text-slate-900">${escapeHtml(String(item.date || '').replace(/-/g, '/'))}</div><div class="text-xs text-teal-600 font-medium">${escapeHtml(item.startTime)} - ${escapeHtml(item.endTime)}</div></td>
+                    <td class="px-4 py-3.5 font-medium text-slate-800 whitespace-nowrap">${escapeHtml(item.person)}</td>
+                    <td class="px-4 py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-medium ${theme.badge}"><span class="w-1.5 h-1.5 rounded-full ${theme.dot}"></span>${escapeHtml(item.lab)}</span></td>
+                    <td class="px-4 py-3.5 text-slate-700">${escapeHtml(item.content)}</td>
+                    <td class="px-4 py-3.5 text-slate-500 text-xs">${item.notes ? escapeHtml(item.notes) : '<span class="text-slate-300">—</span>'}</td>
+                    <td class="px-4 py-3.5 text-center whitespace-nowrap"><button type="button" onclick="openDeleteModal('${escapeHtml(item.id)}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">刪除</button></td></tr>`;
             }).join('');
         }
 
         function renderLabLegendAndOptions() {
-            const legendHtml = labTags.map(tag => {
-                const theme = getColorPreset(tag.color);
-                return `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ${theme.dot}"></span>${escapeHtml(tag.name)}</span>`;
-            }).join('');
-            const maintLegend = `
-                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200">💧 水槽清理</span>
-                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">❄️ 補加液氮</span>
-            `;
+            const legendHtml = labTags.map(tag => `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ${getColorPreset(tag.color).dot}"></span>${escapeHtml(tag.name)}</span>`).join('');
+            const maintLegend = `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200">💧 水槽清理</span><span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">❄️ 補加液氮</span>`;
             labLegendContainer.innerHTML = legendHtml + `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>其他實驗室</span>` + maintLegend;
-
             labOptionsList.innerHTML = labTags.map(tag => `<option value="${escapeHtml(tag.name)}"></option>`).join('');
         }
+        function renderAll() { renderLabLegendAndOptions(); renderCalendar(); renderList(); }
 
-        function renderAll() {
-            renderLabLegendAndOptions();
-            renderCalendar();
-            renderList();
-        }
-
-        // 編輯實驗室色標彈窗邏輯
         let tempLabTags = [];
-
         function renderLabSettingsList() {
             labSettingsList.innerHTML = tempLabTags.map((tag, idx) => {
                 const theme = getColorPreset(tag.color);
-                const optionsHtml = COLOR_OPTIONS.map(c =>
-                    `<option value="${c.id}" ${tag.color === c.id ? 'selected' : ''}>${c.label}</option>`
-                ).join('');
-                return `
-                    <div class="flex items-center gap-2">
-                        <span class="w-3.5 h-3.5 rounded-full shrink-0 ${theme.dot}"></span>
-                        <input type="text" value="${escapeHtml(tag.name)}" placeholder="實驗室名稱"
-                            data-idx="${idx}" class="lab-name-input flex-grow rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                        <select data-idx="${idx}" class="lab-color-select rounded-lg border border-slate-300 px-2 py-1.5 text-xs text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-                            ${optionsHtml}
-                        </select>
-                        <button type="button" onclick="removeTempLab(${idx})" title="移除"
-                            class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                        </button>
-                    </div>
-                `;
+                const optionsHtml = COLOR_OPTIONS.map(c => `<option value="${c.id}" ${tag.color === c.id ? 'selected' : ''}>${c.label}</option>`).join('');
+                return `<div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full shrink-0 ${theme.dot}"></span>
+                    <input type="text" value="${escapeHtml(tag.name)}" data-idx="${idx}" class="lab-name-input flex-grow rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm">
+                    <select data-idx="${idx}" class="lab-color-select rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white">${optionsHtml}</select>
+                    <button type="button" onclick="removeTempLab(${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600">✕</button></div>`;
             }).join('');
-
-            labSettingsList.querySelectorAll('.lab-name-input').forEach(input => {
-                input.addEventListener('input', (e) => {
-                    tempLabTags[Number(e.target.dataset.idx)].name = e.target.value;
-                });
-            });
-            labSettingsList.querySelectorAll('.lab-color-select').forEach(select => {
-                select.addEventListener('change', (e) => {
-                    tempLabTags[Number(e.target.dataset.idx)].color = e.target.value;
-                    renderLabSettingsList();
-                });
-            });
+            labSettingsList.querySelectorAll('.lab-name-input').forEach(input => input.addEventListener('input', e => { tempLabTags[Number(e.target.dataset.idx)].name = e.target.value; }));
+            labSettingsList.querySelectorAll('.lab-color-select').forEach(select => select.addEventListener('change', e => { tempLabTags[Number(e.target.dataset.idx)].color = e.target.value; renderLabSettingsList(); }));
         }
-
-        window.removeTempLab = function (idx) {
-            tempLabTags.splice(idx, 1);
-            renderLabSettingsList();
-        };
-
-        function openLabSettingsModal() {
-            tempLabTags = labTags.map(t => ({ ...t }));
-            renderLabSettingsList();
-            labSettingsModal.classList.remove('hidden');
-            labSettingsModal.classList.add('flex');
-        }
-
-        function closeLabSettingsModal() {
-            labSettingsModal.classList.add('hidden');
-            labSettingsModal.classList.remove('flex');
-        }
-
+        window.removeTempLab = idx => { tempLabTags.splice(idx, 1); renderLabSettingsList(); };
+        function openLabSettingsModal() { tempLabTags = labTags.map(t => ({ ...t })); renderLabSettingsList(); labSettingsModal.classList.remove('hidden'); labSettingsModal.classList.add('flex'); }
+        function closeLabSettingsModal() { labSettingsModal.classList.add('hidden'); labSettingsModal.classList.remove('flex'); }
         document.getElementById('openLabSettingsBtn').addEventListener('click', openLabSettingsModal);
         document.getElementById('closeLabSettingsBtn').addEventListener('click', closeLabSettingsModal);
         document.getElementById('cancelLabSettingsBtn').addEventListener('click', closeLabSettingsModal);
-        labSettingsModal.addEventListener('click', (e) => { if (e.target === labSettingsModal) closeLabSettingsModal(); });
-
-        document.getElementById('addLabBtn').addEventListener('click', () => {
-            tempLabTags.push({ id: 'lab-' + Date.now(), name: '', color: 'teal' });
-            renderLabSettingsList();
-        });
-
+        labSettingsModal.addEventListener('click', e => { if (e.target === labSettingsModal) closeLabSettingsModal(); });
+        document.getElementById('addLabBtn').addEventListener('click', () => { tempLabTags.push({ id: 'lab-' + Date.now(), name: '', color: 'teal' }); renderLabSettingsList(); });
         document.getElementById('saveLabSettingsBtn').addEventListener('click', () => {
-            labTags = tempLabTags
-                .map(t => ({ ...t, name: t.name.trim() }))
-                .filter(t => t.name.length > 0);
-            saveLabs();
-            renderAll();
-            closeLabSettingsModal();
-            showToast('已儲存實驗室色標設定！');
+            labTags = tempLabTags.map(t => ({ ...t, name: t.name.trim() })).filter(t => t.name.length > 0);
+            saveLabs(); renderAll(); closeLabSettingsModal(); showToast('已儲存實驗室色標設定！');
         });
 
-        // ============================
-        // 5. 視圖切換與月份導覽
-        // ============================
         function switchView(view) {
             activeView = view;
             const ON = 'px-4 py-2 whitespace-nowrap rounded-lg text-sm font-semibold flex items-center space-x-1.5 transition bg-white text-teal-700 shadow-sm';
             const OFF = 'px-4 py-2 whitespace-nowrap rounded-lg text-sm font-medium flex items-center space-x-1.5 transition text-slate-600 hover:text-slate-900';
-            const maintView = document.getElementById('maintView');
-            const tabMaint = document.getElementById('tabMaint');
-            const tabExpense = document.getElementById('tabExpense');
-            const expenseView = document.getElementById('expenseView');
-            const tabCryo = document.getElementById('tabCryo');
-            const cryoView = document.getElementById('cryoView');
             calendarView.classList.toggle('hidden', view !== 'calendar');
             listView.classList.toggle('hidden', view !== 'list');
-            maintView.classList.toggle('hidden', view !== 'maint');
-            expenseView.classList.toggle('hidden', view !== 'expense');
-            cryoView.classList.toggle('hidden', view !== 'cryo');
-            tabExpense.className = view === 'expense' ? ON : OFF;
-            tabCryo.className = view === 'cryo' ? ON : OFF;
+            document.getElementById('maintView').classList.toggle('hidden', view !== 'maint');
+            document.getElementById('expenseView').classList.toggle('hidden', view !== 'expense');
+            document.getElementById('cryoView').classList.toggle('hidden', view !== 'cryo');
+            document.getElementById('tabExpense').className = view === 'expense' ? ON : OFF;
+            document.getElementById('tabCryo').className = view === 'cryo' ? ON : OFF;
             tabCalendar.className = view === 'calendar' ? ON : OFF;
             tabList.className = view === 'list' ? ON : OFF;
-            tabMaint.className = view === 'maint' ? ON : OFF;
+            document.getElementById('tabMaint').className = view === 'maint' ? ON : OFF;
             const hideBookingTools = (view === 'maint' || view === 'expense' || view === 'cryo');
             document.getElementById('bookingExportGroup').classList.toggle('hidden', hideBookingTools);
             document.getElementById('openNewBookingBtn').classList.toggle('hidden', hideBookingTools);
@@ -2312,322 +1928,105 @@
             if (view === 'expense' && window.renderExpense) window.renderExpense();
             if (view === 'cryo' && window.renderCryo) window.renderCryo();
         }
-
         tabCalendar.addEventListener('click', () => switchView('calendar'));
         tabList.addEventListener('click', () => switchView('list'));
         document.getElementById('tabMaint').addEventListener('click', () => switchView('maint'));
         document.getElementById('tabExpense').addEventListener('click', () => switchView('expense'));
         document.getElementById('tabCryo').addEventListener('click', () => switchView('cryo'));
 
-        prevMonthBtn.addEventListener('click', () => {
-            currentMonth--;
-            if (currentMonth < 0) {
-                currentMonth = 11;
-                currentYear--;
-            }
-            renderAll();
-        });
+        prevMonthBtn.addEventListener('click', () => { currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } renderAll(); });
+        nextMonthBtn.addEventListener('click', () => { currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } renderAll(); });
+        todayBtn.addEventListener('click', () => { const now = new Date(); currentYear = now.getFullYear(); currentMonth = now.getMonth(); renderAll(); });
 
-        nextMonthBtn.addEventListener('click', () => {
-            currentMonth++;
-            if (currentMonth > 11) {
-                currentMonth = 0;
-                currentYear++;
-            }
-            renderAll();
-        });
-
-        todayBtn.addEventListener('click', () => {
-            const now = new Date();
-            currentYear = now.getFullYear();
-            currentMonth = now.getMonth();
-            renderAll();
-        });
-
-        // ============================
-        // 6. 彈窗控制（新增、詳情、刪除）
-        // ============================
         window.openBookingModal = function (presetDate) {
             formError.classList.add('hidden');
             bookingDateInput.value = presetDate || getTodayStr();
-            bookingModal.classList.remove('hidden');
-            bookingModal.classList.add('flex');
+            bookingModal.classList.remove('hidden'); bookingModal.classList.add('flex');
             setTimeout(() => personNameInput.focus(), 50);
         };
-
-        function closeBookingModal() {
-            bookingModal.classList.add('hidden');
-            bookingModal.classList.remove('flex');
-        }
-
+        function closeBookingModal() { bookingModal.classList.add('hidden'); bookingModal.classList.remove('flex'); }
         document.getElementById('openNewBookingBtn').addEventListener('click', () => openBookingModal(getTodayStr()));
         document.getElementById('closeBookingModalBtn').addEventListener('click', closeBookingModal);
         document.getElementById('cancelBookingBtn').addEventListener('click', closeBookingModal);
-        bookingModal.addEventListener('click', (e) => { if (e.target === bookingModal) closeBookingModal(); });
+        bookingModal.addEventListener('click', e => { if (e.target === bookingModal) closeBookingModal(); });
 
-        bookingForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            formError.classList.add('hidden');
-
-            const date = bookingDateInput.value;
-            const startTime = startTimeInput.value;
-            const endTime = endTimeInput.value;
-            const person = personNameInput.value.trim();
-            const lab = labInput.value.trim();
-            const content = experimentContentInput.value.trim();
-            const notes = notesInput.value.trim();
-
-            if (!person) {
-                formError.textContent = '請選擇或輸入預約人員。';
-                formError.classList.remove('hidden');
-                return;
-            }
-
-            if (startTime >= endTime) {
-                formError.textContent = '結束時間必須晚於開始時間，請重新確認。';
-                formError.classList.remove('hidden');
-                return;
-            }
-
-            const [startH, startM] = startTime.split(':').map(Number);
-            const [endH, endM] = endTime.split(':').map(Number);
-            const durationMinutes = (endH * 60 + endM) - (startH * 60 + startM);
-            if (durationMinutes > 180) {
-                formError.textContent = '單次預約時間不得超過三小時（180 分鐘），請調整開始或結束時間。';
-                formError.classList.remove('hidden');
-                return;
-            }
-
-            const normalizedLab = lab.toLowerCase();
-            const existingMinutes = bookings
-                .filter(item => item.date === date && String(item.lab || '').trim().toLowerCase() === normalizedLab)
-                .reduce((sum, item) => {
-                    const [sH, sM] = String(item.startTime || '0:0').split(':').map(Number);
-                    const [eH, eM] = String(item.endTime || '0:0').split(':').map(Number);
-                    const mins = (eH * 60 + eM) - (sH * 60 + sM);
-                    return sum + (mins > 0 ? mins : 0);
-                }, 0);
-
-            if (existingMinutes + durationMinutes > 180) {
-                const usedHours = (existingMinutes / 60).toFixed(1).replace(/\.0$/, '');
-                const remainingMinutes = Math.max(0, 180 - existingMinutes);
-                formError.textContent = `提醒：${lab} 在 ${date.replace(/-/g, '/')} 已預約 ${usedHours} 小時（剩餘可預約 ${remainingMinutes} 分鐘），一間實驗室一天累計不得超過三小時。`;
-                formError.classList.remove('hidden');
-                return;
-            }
-
-            if (!lab) {
-                formError.textContent = '請選擇實驗室。';
-                formError.classList.remove('hidden');
-                labInput.focus();
-                return;
-            }
-
-            const newRecord = {
-                id: 'bk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                date,
-                startTime,
-                endTime,
-                person,
-                lab,
-                content,
-                notes
-            };
-
-            bookings.push(newRecord);
+        bookingForm.addEventListener('submit', e => {
+            e.preventDefault(); formError.classList.add('hidden');
+            const date = bookingDateInput.value, startTime = startTimeInput.value, endTime = endTimeInput.value;
+            const person = personNameInput.value.trim(), lab = labInput.value.trim(), content = experimentContentInput.value.trim(), notes = notesInput.value.trim();
+            if (!person) { formError.textContent = '請選擇或輸入預約人員。'; formError.classList.remove('hidden'); return; }
+            if (startTime >= endTime) { formError.textContent = '結束時間必須晚於開始時間，請重新確認。'; formError.classList.remove('hidden'); return; }
+            const [sH, sM] = startTime.split(':').map(Number), [eH, eM] = endTime.split(':').map(Number);
+            const durationMinutes = (eH * 60 + eM) - (sH * 60 + sM);
+            if (durationMinutes > 180) { formError.textContent = '單次預約時間不得超過三小時（180 分鐘）。'; formError.classList.remove('hidden'); return; }
+            if (!lab) { formError.textContent = '請選擇實驗室。'; formError.classList.remove('hidden'); return; }
+            bookings.push({ id: 'bk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), date, startTime, endTime, person, lab, content, notes });
             saveBookings();
-
             const [y, m] = date.split('-').map(Number);
-            if (y && m) {
-                currentYear = y;
-                currentMonth = m - 1;
-            }
-
-            renderAll();
-            closeBookingModal();
-            bookingForm.reset();
-            startTimeInput.value = '09:00';
-            endTimeInput.value = '11:00';
+            if (y && m) { currentYear = y; currentMonth = m - 1; }
+            renderAll(); closeBookingModal(); bookingForm.reset(); startTimeInput.value = '09:00'; endTimeInput.value = '11:00';
             showToast('已成功新增預約紀錄！');
         });
 
         window.openDetailModal = function (id) {
-            const item = bookings.find(b => b.id === id);
-            if (!item) return;
-            activeDetailId = id;
-            const theme = getLabTheme(item.lab);
-
-            detailContent.innerHTML = `
-                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                    <div>
-                        <p class="text-xs text-slate-400">預約時間</p>
-                        <p class="text-base font-bold text-slate-900 mt-0.5">${escapeHtml(item.date.replace(/-/g, '/'))} <span class="text-teal-600">${escapeHtml(item.startTime)} - ${escapeHtml(item.endTime)}</span></p>
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <p class="text-xs text-slate-400">預約人員</p>
-                        <p class="font-semibold text-slate-800 mt-0.5">${escapeHtml(item.person)}</p>
-                    </div>
-                    <div>
-                        <p class="text-xs text-slate-400">所屬實驗室</p>
-                        <span class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-lg text-xs font-medium ${theme.badge}">
-                            <span class="w-1.5 h-1.5 rounded-full ${theme.dot}"></span>
-                            ${escapeHtml(item.lab)}
-                        </span>
-                    </div>
-                </div>
-                <div>
-                    <p class="text-xs text-slate-400">操作實驗內容</p>
-                    <p class="mt-1 p-3 rounded-xl bg-slate-50 border border-slate-100 text-slate-700 leading-relaxed whitespace-pre-wrap">${escapeHtml(item.content)}</p>
-                </div>
-                <div>
-                    <p class="text-xs text-slate-400">備註事項</p>
-                    <p class="mt-1 text-slate-600 leading-relaxed whitespace-pre-wrap">${item.notes ? escapeHtml(item.notes) : '<span class="text-slate-300">無特殊備註</span>'}</p>
-                </div>
-            `;
-
-            detailModal.classList.remove('hidden');
-            detailModal.classList.add('flex');
+            const item = bookings.find(b => b.id === id); if (!item) return;
+            activeDetailId = id; const theme = getLabTheme(item.lab);
+            detailContent.innerHTML = `<div class="pb-3 border-b border-slate-100"><p class="text-xs text-slate-400">預約時間</p><p class="text-base font-bold text-slate-900 mt-0.5">${escapeHtml(item.date.replace(/-/g, '/'))} <span class="text-teal-600">${escapeHtml(item.startTime)} - ${escapeHtml(item.endTime)}</span></p></div>
+                <div class="grid grid-cols-2 gap-4"><div><p class="text-xs text-slate-400">預約人員</p><p class="font-semibold text-slate-800 mt-0.5">${escapeHtml(item.person)}</p></div>
+                <div><p class="text-xs text-slate-400">所屬實驗室</p><span class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-lg text-xs font-medium ${theme.badge}"><span class="w-1.5 h-1.5 rounded-full ${theme.dot}"></span>${escapeHtml(item.lab)}</span></div></div>
+                <div><p class="text-xs text-slate-400">操作實驗內容</p><p class="mt-1 p-3 rounded-xl bg-slate-50 border border-slate-100 text-slate-700 whitespace-pre-wrap">${escapeHtml(item.content)}</p></div>
+                <div><p class="text-xs text-slate-400">備註事項</p><p class="mt-1 text-slate-600 whitespace-pre-wrap">${item.notes ? escapeHtml(item.notes) : '<span class="text-slate-300">無特殊備註</span>'}</p></div>`;
+            detailModal.classList.remove('hidden'); detailModal.classList.add('flex');
         };
-
-        function closeDetailModal() {
-            activeDetailId = null;
-            detailModal.classList.add('hidden');
-            detailModal.classList.remove('flex');
-        }
-
+        function closeDetailModal() { activeDetailId = null; detailModal.classList.add('hidden'); detailModal.classList.remove('flex'); }
         document.getElementById('closeDetailModalBtn').addEventListener('click', closeDetailModal);
         document.getElementById('detailCloseBtn').addEventListener('click', closeDetailModal);
-        detailModal.addEventListener('click', (e) => { if (e.target === detailModal) closeDetailModal(); });
-        detailDeleteBtn.addEventListener('click', () => {
-            if (activeDetailId) openDeleteModal(activeDetailId);
-        });
+        detailModal.addEventListener('click', e => { if (e.target === detailModal) closeDetailModal(); });
+        detailDeleteBtn.addEventListener('click', () => { if (activeDetailId) openDeleteModal(activeDetailId); });
 
-        window.openDeleteModal = function (id) {
-            pendingDeleteId = id;
-            deleteModal.classList.remove('hidden');
-            deleteModal.classList.add('flex');
-        };
-
-        function closeDeleteModal() {
-            pendingDeleteId = null;
-            deleteModal.classList.add('hidden');
-            deleteModal.classList.remove('flex');
-        }
-
+        window.openDeleteModal = function (id) { pendingDeleteId = id; deleteModal.classList.remove('hidden'); deleteModal.classList.add('flex'); };
+        function closeDeleteModal() { pendingDeleteId = null; deleteModal.classList.add('hidden'); deleteModal.classList.remove('flex'); }
         document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
-        deleteModal.addEventListener('click', (e) => { if (e.target === deleteModal) closeDeleteModal(); });
-
+        deleteModal.addEventListener('click', e => { if (e.target === deleteModal) closeDeleteModal(); });
         document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
             if (!pendingDeleteId) return;
             bookings = bookings.filter(item => item.id !== pendingDeleteId);
             saveBookings();
             if (activeDetailId === pendingDeleteId) closeDetailModal();
-            closeDeleteModal();
-            renderAll();
-            showToast('已刪除該筆預約紀錄。', 'info');
+            closeDeleteModal(); renderAll(); showToast('已刪除該筆預約紀錄。', 'info');
         });
 
         searchInput.addEventListener('input', renderList);
         sortOrderSelect.addEventListener('change', renderList);
 
-        document.getElementById('restoreDemoBtn').addEventListener('click', () => {
-            bookings = getDefaultData();
-            saveBookings();
-            searchInput.value = '';
-            const now = new Date();
-            currentYear = now.getFullYear();
-            currentMonth = now.getMonth();
-            renderAll();
-            showToast('已還原預設範例資料。');
-        });
-
-        // ============================
-        // 7. 匯出 CSV (UTF-8 BOM) 與 複製 TSV
-        // ============================
         function escapeCsvField(field) {
             const str = String(field ?? '').replace(/"/g, '""');
-            if (str.includes(',') || str.includes('"') || str.includes('\n')) {
-                return `"${str}"`;
-            }
-            return str;
+            return (str.includes(',') || str.includes('"') || str.includes('\n')) ? `"${str}"` : str;
         }
-
         document.getElementById('exportCsvBtn').addEventListener('click', () => {
             const dataToExport = [...bookings].sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
-            if (dataToExport.length === 0) {
-                showToast('目前沒有可匯出的預約紀錄。', 'error');
-                return;
-            }
-
+            if (dataToExport.length === 0) return showToast('目前沒有可匯出的預約紀錄。', 'error');
             const headers = ['預約時間', '人員', '實驗室', '操作實驗內容', '備註事項'];
-            const rows = dataToExport.map(item => [
-                formatBookingTime(item),
-                item.person,
-                item.lab,
-                item.content,
-                item.notes || ''
-            ].map(escapeCsvField).join(','));
-
-            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = '細胞房預約紀錄.csv';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-
+            const rows = dataToExport.map(item => [formatBookingTime(item), item.person, item.lab, item.content, item.notes || ''].map(escapeCsvField).join(','));
+            const url = URL.createObjectURL(new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+            const link = document.createElement('a'); link.href = url; link.download = '細胞房預約紀錄.csv';
+            document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
             showToast('已成功匯出「細胞房預約紀錄.csv」！');
         });
-
         document.getElementById('copyTsvBtn').addEventListener('click', () => {
             const dataToCopy = [...bookings].sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
-            if (dataToCopy.length === 0) {
-                showToast('目前沒有可複製的預約紀錄。', 'error');
-                return;
-            }
-
+            if (dataToCopy.length === 0) return showToast('目前沒有可複製的預約紀錄。', 'error');
             const headers = ['預約時間', '人員', '實驗室', '操作實驗內容', '備註事項'];
-            const cleanTsv = (val) => String(val ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ');
-            const rows = dataToCopy.map(item => [
-                formatBookingTime(item),
-                item.person,
-                item.lab,
-                item.content,
-                item.notes || ''
-            ].map(cleanTsv).join('\t'));
-
-            const tsvText = [headers.join('\t'), ...rows].join('\n');
-            const textarea = document.createElement('textarea');
-            textarea.value = tsvText;
-            textarea.style.position = 'fixed';
-            textarea.style.left = '-9999px';
-            document.body.appendChild(textarea);
-            textarea.select();
-
-            try {
-                document.execCommand('copy');
-                showToast('已複製表格！可直接貼上至 Google 試算表。');
-            } catch (err) {
-                showToast('複製失敗，請改用「匯出 CSV」功能。', 'error');
-            } finally {
-                document.body.removeChild(textarea);
-            }
+            const cleanTsv = val => String(val ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ');
+            const rows = dataToCopy.map(item => [formatBookingTime(item), item.person, item.lab, item.content, item.notes || ''].map(cleanTsv).join('\t'));
+            const ta = document.createElement('textarea'); ta.value = [headers.join('\t'), ...rows].join('\n');
+            ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast('已複製表格！可直接貼上至 Google 試算表。'); }
+            catch (err) { showToast('複製失敗，請改用「匯出 CSV」功能。', 'error'); }
+            finally { document.body.removeChild(ta); }
         });
 
-        // ============================
-        // 8. 初始化
-        // ============================
-        window.addEventListener('DOMContentLoaded', () => {
-            loadLabs();
-            loadBookings();
-            renderAll();
-        });
+        window.addEventListener('DOMContentLoaded', () => { loadLabs(); loadBookings(); renderAll(); });
     </script>
 
     <script type="text/plain" data-app-script>
@@ -2643,12 +2042,10 @@
             maintLogs = raw ? JSON.parse(raw) : [];
             if (!Array.isArray(maintLogs)) maintLogs = [];
         } catch (e) { maintLogs = []; }
-
         function saveMaint() {
             try { localStorage.setItem(MAINT_KEY, JSON.stringify(maintLogs)); }
             catch (e) { showToast('儲存失敗，瀏覽器儲存空間可能已滿。', 'error'); }
         }
-
         function pad2(n) { return String(n).padStart(2, '0'); }
         function nowLocalInput() {
             const d = new Date();
@@ -2657,25 +2054,13 @@
         function fmtDT(iso) { return String(iso || '').replace('T', ' ').replace(/-/g, '/').slice(0, 16); }
         function numOrNull(v) { return v === '' || v === null || v === undefined ? null : Number(v); }
         function show(v) { return v === null || v === undefined ? '—' : v; }
-
-        function sortedLogs() {
-            return [...maintLogs].sort((a, b) => b.recordTime.localeCompare(a.recordTime));
-        }
-
-        function latestOf(key) {
-            return sortedLogs().find(l => l[key] !== null && l[key] !== undefined) || null;
-        }
+        function sortedLogs() { return [...maintLogs].sort((a, b) => b.recordTime.localeCompare(a.recordTime)); }
+        function latestOf(key) { return sortedLogs().find(l => l[key] !== null && l[key] !== undefined) || null; }
 
         function lineChart(containerId, key, color, refLine) {
             const el = document.getElementById(containerId);
-            const pts = [...maintLogs]
-                .filter(l => l[key] !== null && l[key] !== undefined)
-                .sort((a, b) => a.recordTime.localeCompare(b.recordTime))
-                .slice(-30);
-            if (pts.length === 0) {
-                el.innerHTML = '<p class="text-xs text-slate-400 py-8 text-center">尚無資料</p>';
-                return;
-            }
+            const pts = [...maintLogs].filter(l => l[key] !== null && l[key] !== undefined).sort((a, b) => a.recordTime.localeCompare(b.recordTime)).slice(-30);
+            if (pts.length === 0) { el.innerHTML = '<p class="text-xs text-slate-400 py-8 text-center">尚無資料</p>'; return; }
             const W = 360, H = 150, L = 36, R = 10, T = 10, B = 24;
             let vals = pts.map(p => p[key]);
             if (refLine !== undefined) vals = vals.concat([refLine]);
@@ -2685,105 +2070,62 @@
             const x = i => pts.length === 1 ? (L + (W - L - R) / 2) : L + i * (W - L - R) / (pts.length - 1);
             const y = v => T + (max - v) * (H - T - B) / (max - min);
             const fmt = v => (Math.round(v * 10) / 10).toString();
-            let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img">`;
-            svg += `<line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="#cbd5e1"/>`;
-            svg += `<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#cbd5e1"/>`;
-            svg += `<text x="${L - 4}" y="${T + 8}" font-size="10" fill="#64748b" text-anchor="end">${fmt(max)}</text>`;
-            svg += `<text x="${L - 4}" y="${H - B}" font-size="10" fill="#64748b" text-anchor="end">${fmt(min)}</text>`;
-            if (refLine !== undefined) {
-                svg += `<line x1="${L}" y1="${y(refLine)}" x2="${W - R}" y2="${y(refLine)}" stroke="#f59e0b" stroke-dasharray="4 3"/>`;
-                svg += `<text x="${W - R}" y="${y(refLine) - 3}" font-size="9" fill="#d97706" text-anchor="end">上限 ${refLine}</text>`;
-            }
-            const poly = pts.map((p, i) => `${x(i)},${y(p[key])}`).join(' ');
-            svg += `<polyline points="${poly}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
-            pts.forEach((p, i) => {
-                svg += `<circle cx="${x(i)}" cy="${y(p[key])}" r="3" fill="${color}"><title>${fmtDT(p.recordTime)}：${p[key]}</title></circle>`;
-            });
-            svg += `<text x="${L}" y="${H - 8}" font-size="10" fill="#64748b">${pts[0].recordTime.slice(5, 10).replace('-', '/')}</text>`;
-            if (pts.length > 1) svg += `<text x="${W - R}" y="${H - 8}" font-size="10" fill="#64748b" text-anchor="end">${pts[pts.length - 1].recordTime.slice(5, 10).replace('-', '/')}</text>`;
-            svg += '</svg>';
-            el.innerHTML = svg;
+            let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img"><line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="#cbd5e1"/><line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#cbd5e1"/>`;
+            svg += `<text x="${L - 4}" y="${T + 8}" font-size="10" fill="#64748b" text-anchor="end">${fmt(max)}</text><text x="${L - 4}" y="${H - B}" font-size="10" fill="#64748b" text-anchor="end">${fmt(min)}</text>`;
+            if (refLine !== undefined) svg += `<line x1="${L}" y1="${y(refLine)}" x2="${W - R}" y2="${y(refLine)}" stroke="#f59e0b" stroke-dasharray="4 3"/>`;
+            svg += `<polyline points="${pts.map((p, i) => `${x(i)},${y(p[key])}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
+            pts.forEach((p, i) => { svg += `<circle cx="${x(i)}" cy="${y(p[key])}" r="3" fill="${color}"><title>${fmtDT(p.recordTime)}：${p[key]}</title></circle>`; });
+            el.innerHTML = svg + '</svg>';
         }
 
         window.renderMaint = function () {
             const sorted = sortedLogs();
             document.getElementById('mCountBadge').textContent = sorted.length;
-
             [['Hum', 'humidity'], ['Water', 'waterPct'], ['Ln2', 'ln2Cm']].forEach(([id, key]) => {
                 const l = latestOf(key);
                 document.getElementById('card' + id).textContent = l ? l[key] : '—';
                 document.getElementById('card' + id + 'Time').textContent = l ? fmtDT(l.recordTime) : '尚無資料';
             });
-            const hl = latestOf('humidity');
-            document.getElementById('cardHum').parentElement.className =
-                'mt-1 text-2xl font-bold ' + (hl && hl.humidity > HUM_MAX ? 'text-amber-600' : 'text-sky-700');
-
             lineChart('chartHum', 'humidity', '#0369a1', HUM_MAX);
             lineChart('chartWater', 'waterPct', '#0f766e');
             lineChart('chartLn2', 'ln2Cm', '#4338ca');
-
             const tbody = document.getElementById('mTableBody');
             document.getElementById('mEmpty').classList.toggle('hidden', sorted.length > 0);
-            tbody.innerHTML = sorted.map(l => {
-                const humWarn = l.humidity !== null && l.humidity > HUM_MAX;
-                return `<tr class="hover:bg-slate-50/70">
-                    <td class="px-5 py-3 whitespace-nowrap">${escapeHtml(l.recordTime.slice(0, 10).replace(/-/g, '/'))}</td>
-                    <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(l.recordTime.slice(11, 16))}</td>
-                    <td class="px-4 py-3 ${humWarn ? 'text-amber-600 font-semibold' : ''}">${escapeHtml(show(l.humidity))}</td>
-                    <td class="px-4 py-3">${escapeHtml(show(l.waterPct))}</td>
-                    <td class="px-4 py-3">${escapeHtml(show(l.ln2Cm))}</td>
-                    <td class="px-4 py-3">${escapeHtml(show(l.lab))}</td>
-                    <td class="px-4 py-3 whitespace-nowrap text-slate-500">${escapeHtml(fmtDT(l.filledAt))}</td>
-                    <td class="px-4 py-3 text-slate-600">${escapeHtml(l.notes || '')}</td>
-                    <td class="px-4 py-3 text-center"><button type="button" data-del="${escapeHtml(l.id)}" class="text-rose-600 hover:underline text-xs font-medium">刪除</button></td>
-                </tr>`;
-            }).join('');
+            tbody.innerHTML = sorted.map(l => `<tr class="hover:bg-slate-50/70">
+                <td class="px-5 py-3 whitespace-nowrap">${escapeHtml(l.recordTime.slice(0, 10).replace(/-/g, '/'))}</td>
+                <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(l.recordTime.slice(11, 16))}</td>
+                <td class="px-4 py-3">${escapeHtml(show(l.humidity))}</td>
+                <td class="px-4 py-3">${escapeHtml(show(l.waterPct))}</td>
+                <td class="px-4 py-3">${escapeHtml(show(l.ln2Cm))}</td>
+                <td class="px-4 py-3">${escapeHtml(show(l.lab))}</td>
+                <td class="px-4 py-3 whitespace-nowrap text-slate-500">${escapeHtml(fmtDT(l.filledAt))}</td>
+                <td class="px-4 py-3 text-slate-600">${escapeHtml(l.notes || '')}</td>
+                <td class="px-4 py-3 text-center"><button type="button" data-del="${escapeHtml(l.id)}" class="text-rose-600 hover:underline text-xs font-medium">刪除</button></td></tr>`).join('');
         };
 
         document.getElementById('mTableBody').addEventListener('click', e => {
             const id = e.target.getAttribute && e.target.getAttribute('data-del');
-            if (!id) return;
-            if (!confirm('確定要刪除這筆維護紀錄嗎？')) return;
+            if (!id || !confirm('確定要刪除這筆維護紀錄嗎？')) return;
             maintLogs = maintLogs.filter(l => l.id !== id);
-            saveMaint();
-            window.renderMaint();
-            showToast('已刪除紀錄。', 'info');
+            saveMaint(); window.renderMaint(); showToast('已刪除紀錄。', 'info');
         });
 
         const M_HEADERS = ['記錄日期', '記錄時間', '濕度(%)', '水量(%)', '液氮桶高度(cm)', '實驗室', '填寫時間', '備註'];
-        function maintRows() {
-            return [...maintLogs].sort((a, b) => a.recordTime.localeCompare(b.recordTime)).map(l => [
-                l.recordTime.slice(0, 10).replace(/-/g, '/'), l.recordTime.slice(11, 16), l.humidity ?? '', l.waterPct ?? '', l.ln2Cm ?? '', l.lab || '', fmtDT(l.filledAt), l.notes || ''
-            ]);
-        }
-
+        function maintRows() { return [...maintLogs].sort((a, b) => a.recordTime.localeCompare(b.recordTime)).map(l => [l.recordTime.slice(0, 10).replace(/-/g, '/'), l.recordTime.slice(11, 16), l.humidity ?? '', l.waterPct ?? '', l.ln2Cm ?? '', l.lab || '', fmtDT(l.filledAt), l.notes || '']); }
         document.getElementById('mCsvBtn').addEventListener('click', () => {
-            const rows = maintRows();
-            if (rows.length === 0) return showToast('目前沒有可匯出的維護紀錄。', 'error');
-            const csv = '\uFEFF' + [M_HEADERS.join(','), ...rows.map(r => r.map(escapeCsvField).join(','))].join('\r\n');
-            const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-            const a = document.createElement('a');
-            a.href = url; a.download = '細胞房維護紀錄.csv';
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('已匯出「細胞房維護紀錄.csv」！');
+            const rows = maintRows(); if (!rows.length) return showToast('目前沒有可匯出的維護紀錄。', 'error');
+            const url = URL.createObjectURL(new Blob(['\uFEFF' + [M_HEADERS.join(','), ...rows.map(r => r.map(escapeCsvField).join(','))].join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+            const a = document.createElement('a'); a.href = url; a.download = '細胞房維護紀錄.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
         });
-
         document.getElementById('mCopyBtn').addEventListener('click', () => {
-            const rows = maintRows();
-            if (rows.length === 0) return showToast('目前沒有可複製的維護紀錄。', 'error');
-            const clean = v => String(v ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ');
-            const text = [M_HEADERS.join('\t'), ...rows.map(r => r.map(clean).join('\t'))].join('\n');
-            const ta = document.createElement('textarea');
-            ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
-            document.body.appendChild(ta); ta.select();
-            try { document.execCommand('copy'); showToast('已複製表格！可直接貼上至 Google 試算表。'); }
-            catch (err) { showToast('複製失敗，請改用「匯出 CSV」。', 'error'); }
-            finally { document.body.removeChild(ta); }
+            const rows = maintRows(); if (!rows.length) return showToast('目前沒有可複製的維護紀錄。', 'error');
+            const ta = document.createElement('textarea'); ta.value = [M_HEADERS.join('\t'), ...rows.map(r => r.map(v => String(v ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ')).join('\t'))].join('\n');
+            ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast('已複製表格！'); } catch (e) { showToast('複製失敗。', 'error'); } finally { document.body.removeChild(ta); }
         });
 
         // ============================
-        // 10. 今日確認（每日 2 次）＋ 最上方即時狀態
+        // 10. 今日確認 ＋ 人員名單
         // ============================
         const CHECK_KEY = 'cell_room_daily_checks_v1';
         const CHECK_NAME_KEY = 'cell_room_check_person_v1';
@@ -2796,50 +2138,38 @@
                 const v = obj[date];
                 if (Array.isArray(v)) { out[date] = v; return; }
                 const arr = [];
-                ['am', 'pm'].forEach(s => {
-                    if (v && v[s]) arr.push({ id: 'c' + date + s, lab: '', person: v[s].person, time: v[s].time, confirmed: true });
-                });
+                ['am', 'pm'].forEach(s => { if (v && v[s]) arr.push({ id: 'c' + date + s, lab: '', person: v[s].person, time: v[s].time, confirmed: true }); });
                 if (arr.length) out[date] = arr;
             });
             return out;
         }
         let dailyChecks = {};
         try { dailyChecks = normalizeChecks(JSON.parse(localStorage.getItem(CHECK_KEY) || '{}')); } catch (e) { dailyChecks = {}; }
-        function saveChecks() {
-            try { localStorage.setItem(CHECK_KEY, JSON.stringify(dailyChecks)); }
-            catch (e) { showToast('儲存失敗，瀏覽器儲存空間可能已滿。', 'error'); }
-        }
+        function saveChecks() { try { localStorage.setItem(CHECK_KEY, JSON.stringify(dailyChecks)); } catch (e) { showToast('儲存失敗。', 'error'); } }
 
         const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
         function todayYMD() { return nowLocalInput().slice(0, 10); }
-
         const ckPerson = document.getElementById('ckPerson');
         const ckTime = document.getElementById('ckTime');
         const ckLab = document.getElementById('ckLab');
         let ckTimeTouched = false;
 
-        // ---- 人員名單 ----
         const PEOPLE_KEY = 'cell_room_people_v1';
         let people = [];
         try {
             const p = JSON.parse(localStorage.getItem(PEOPLE_KEY) || '[]');
             if (Array.isArray(p)) people = p.filter(x => x && typeof x.name === 'string' && x.name.trim());
         } catch (e) { people = []; }
-        function savePeople() {
-            try { localStorage.setItem(PEOPLE_KEY, JSON.stringify(people)); }
-            catch (e) { showToast('儲存人員名單失敗。', 'error'); }
-        }
+        function savePeople() { try { localStorage.setItem(PEOPLE_KEY, JSON.stringify(people)); } catch (e) { showToast('儲存人員名單失敗。', 'error'); } }
         function labNameById(id) { const t = labTags.find(x => x.id === id); return t ? t.name : ''; }
         function labOfPerson(name) { const p = people.find(x => x.name === name); return p ? labNameById(p.labId) : ''; }
 
         function applyLabToCheckSelects(name) {
-            if (!name) return;
-            if ([...ckLab.options].some(o => o.value === name)) {
+            if (name && [...ckLab.options].some(o => o.value === name)) {
                 ckLab.value = name;
                 try { localStorage.setItem(CHECK_LAB_KEY, name); } catch (e) {}
             }
         }
-
         const pickers = [];
         function storedName() { try { return localStorage.getItem(CHECK_NAME_KEY) || ''; } catch (e) { return ''; } }
         function makePicker(input, onPickLab) {
@@ -2852,33 +2182,24 @@
             if (lbl) lbl.setAttribute('for', sel.id);
             const p = { input, sel };
             p.refresh = () => {
-                sel.innerHTML = '<option value="">請選擇人員</option>' +
-                    people.map(x => `<option value="${escapeHtml(x.name)}">${escapeHtml(x.name)}</option>`).join('') +
-                    '<option value="__edit">＋ 編輯人員名單…</option>';
+                sel.innerHTML = '<option value="">請選擇人員</option>' + people.map(x => `<option value="${escapeHtml(x.name)}">${escapeHtml(x.name)}</option>`).join('') + '<option value="__edit">＋ 編輯人員名單…</option>';
                 p.set(input.value);
             };
             p.set = (name) => {
                 name = String(name || '').trim();
                 const ok = people.some(x => x.name === name);
-                input.value = ok ? name : '';
-                sel.value = ok ? name : '';
+                input.value = ok ? name : ''; sel.value = ok ? name : '';
             };
             sel.addEventListener('change', () => {
                 const v = sel.value;
-                if (v === '__edit') {
-                    sel.value = input.value;
-                    document.getElementById('openLabSettingsBtn').click();
-                    return;
-                }
+                if (v === '__edit') { sel.value = input.value; document.getElementById('openLabSettingsBtn').click(); return; }
                 input.value = v;
                 if (v && onPickLab) onPickLab(labOfPerson(v));
                 try { localStorage.setItem(CHECK_NAME_KEY, v); } catch (e) {}
                 pickers.forEach(o => { if (o !== p && o.input.value !== v) o.set(v); });
             });
-            pickers.push(p);
-            return p;
+            pickers.push(p); return p;
         }
-
         try { ckPerson.value = storedName(); } catch (e) {}
         const ckPicker = makePicker(ckPerson, applyLabToCheckSelects);
         const bkPicker = makePicker(personNameInput, (name) => { if (name) labInput.value = name; });
@@ -2887,54 +2208,29 @@
         const _openBookingBase = window.openBookingModal;
         window.openBookingModal = function (d) { _openBookingBase(d); bkPicker.set(storedName()); };
 
-        // ---- 色標視窗內的人員名單編輯 ----
         let tempPeople = [];
         function renderPeopleSettings() {
-            const el = document.getElementById('peopleSettingsList');
-            if (!el) return;
+            const el = document.getElementById('peopleSettingsList'); if (!el) return;
             const labs = (typeof tempLabTags !== 'undefined' ? tempLabTags : []).filter(t => String(t.name).trim());
-            const optHtml = (sel) => '<option value="">（不指定實驗室）</option>' +
-                labs.map(t => `<option value="${escapeHtml(t.id)}" ${t.id === sel ? 'selected' : ''}>${escapeHtml(t.name)}</option>`).join('');
-            el.innerHTML = tempPeople.length ? tempPeople.map((p, i) => `
-                <div class="flex items-center gap-2">
-                    <input type="text" value="${escapeHtml(p.name)}" placeholder="姓名" data-pidx="${i}" maxlength="30"
-                        class="person-name-input flex-grow min-w-0 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    <select data-pidx="${i}" class="person-lab-select max-w-[9rem] rounded-lg border border-slate-300 px-2 py-1.5 text-xs text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">${optHtml(p.labId)}</select>
-                    <button type="button" data-pdel="${i}" title="移除" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">✕</button>
-                </div>`).join('') : '<p class="text-xs text-slate-400">尚無人員，請按下方「新增人員」。</p>';
+            const optHtml = (sel) => '<option value="">（不指定實驗室）</option>' + labs.map(t => `<option value="${escapeHtml(t.id)}" ${t.id === sel ? 'selected' : ''}>${escapeHtml(t.name)}</option>`).join('');
+            el.innerHTML = tempPeople.length ? tempPeople.map((p, i) => `<div class="flex items-center gap-2">
+                <input type="text" value="${escapeHtml(p.name)}" data-pidx="${i}" maxlength="30" class="person-name-input flex-grow min-w-0 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm">
+                <select data-pidx="${i}" class="person-lab-select max-w-[9rem] rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white">${optHtml(p.labId)}</select>
+                <button type="button" data-pdel="${i}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600">✕</button></div>`).join('') : '<p class="text-xs text-slate-400">尚無人員。</p>';
         }
         const peopleListEl = document.getElementById('peopleSettingsList');
-        peopleListEl.addEventListener('input', e => {
-            if (e.target.classList.contains('person-name-input')) tempPeople[Number(e.target.dataset.pidx)].name = e.target.value;
-        });
-        peopleListEl.addEventListener('change', e => {
-            if (e.target.classList.contains('person-lab-select')) tempPeople[Number(e.target.dataset.pidx)].labId = e.target.value;
-        });
-        peopleListEl.addEventListener('click', e => {
-            const d = e.target.getAttribute && e.target.getAttribute('data-pdel');
-            if (d === null || d === undefined) return;
-            tempPeople.splice(Number(d), 1); renderPeopleSettings();
-        });
-        document.getElementById('addPersonBtn').addEventListener('click', () => {
-            tempPeople.push({ id: 'p' + Date.now().toString(36), name: '', labId: '' });
-            renderPeopleSettings();
-            const inputs = peopleListEl.querySelectorAll('.person-name-input');
-            if (inputs.length) inputs[inputs.length - 1].focus();
-        });
+        peopleListEl.addEventListener('input', e => { if (e.target.classList.contains('person-name-input')) tempPeople[Number(e.target.dataset.pidx)].name = e.target.value; });
+        peopleListEl.addEventListener('change', e => { if (e.target.classList.contains('person-lab-select')) tempPeople[Number(e.target.dataset.pidx)].labId = e.target.value; });
+        peopleListEl.addEventListener('click', e => { const d = e.target.getAttribute && e.target.getAttribute('data-pdel'); if (d !== null && d !== undefined) { tempPeople.splice(Number(d), 1); renderPeopleSettings(); } });
+        document.getElementById('addPersonBtn').addEventListener('click', () => { tempPeople.push({ id: 'p' + Date.now().toString(36), name: '', labId: '' }); renderPeopleSettings(); });
         const _renderLabSettingsBase = renderLabSettingsList;
         renderLabSettingsList = function () { _renderLabSettingsBase(); renderPeopleSettings(); };
         labSettingsList.addEventListener('input', () => renderPeopleSettings());
-        document.getElementById('openLabSettingsBtn').addEventListener('click', () => {
-            tempPeople = people.map(p => ({ ...p }));
-            renderPeopleSettings();
-        });
+        document.getElementById('openLabSettingsBtn').addEventListener('click', () => { tempPeople = people.map(p => ({ ...p })); renderPeopleSettings(); });
         document.getElementById('saveLabSettingsBtn').addEventListener('click', () => {
             const seen = new Set();
-            people = tempPeople
-                .map(p => ({ ...p, name: String(p.name).trim() }))
-                .filter(p => p.name && !seen.has(p.name) && seen.add(p.name));
-            savePeople();
-            refreshPickers();
+            people = tempPeople.map(p => ({ ...p, name: String(p.name).trim() })).filter(p => p.name && !seen.has(p.name) && seen.add(p.name));
+            savePeople(); refreshPickers();
         });
 
         ckTime.addEventListener('input', () => { ckTimeTouched = true; });
@@ -2945,8 +2241,7 @@
             const prev = ckLab.value || (function () { try { return localStorage.getItem(CHECK_LAB_KEY) || ''; } catch (e) { return ''; } })();
             const names = labTags.map(t => t.name);
             if (!names.includes('其他實驗室')) names.push('其他實驗室');
-            const html = names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
-            ckLab.innerHTML = html;
+            ckLab.innerHTML = names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
             if (names.includes(prev)) ckLab.value = prev;
         }
         ckLab.addEventListener('change', () => { try { localStorage.setItem(CHECK_LAB_KEY, ckLab.value); } catch (e) {} });
@@ -2955,297 +2250,123 @@
         renderLabLegendAndOptions = function () { _renderLabLegendBase(); renderLabSelect(); };
 
         function agoText(iso) {
-            const t = new Date(iso).getTime();
-            if (isNaN(t)) return '';
+            const t = new Date(iso).getTime(); if (isNaN(t)) return '';
             const m = Math.round((Date.now() - t) / 60000);
-            if (m < 1) return '剛剛';
-            if (m < 60) return m + ' 分鐘前';
-            if (m < 1440) return Math.floor(m / 60) + ' 小時前';
+            if (m < 1) return '剛剛'; if (m < 60) return m + ' 分鐘前'; if (m < 1440) return Math.floor(m / 60) + ' 小時前';
             return Math.floor(m / 1440) + ' 天前';
         }
-
         function renderTopChecks() {
-            const now = new Date();
-            const today = todayYMD();
+            const now = new Date(), today = todayYMD();
             document.getElementById('topToday').textContent = `今天 ${today.replace(/-/g, '/')}（${WEEK[now.getDay()]}）`;
-
             [['Hum', 'humidity'], ['Water', 'waterPct'], ['Ln2', 'ln2Cm']].forEach(([id, key]) => {
                 const l = latestOf(key);
                 document.getElementById('card' + id + 'Time').textContent = l ? `${fmtDT(l.recordTime)} · ${agoText(l.recordTime)}` : '尚無資料';
             });
-
             const list = [...(dailyChecks[today] || [])].sort((a, b) => a.time.localeCompare(b.time));
-            document.getElementById('topCheckList').innerHTML = list.map(c => `
-                <div class="flex items-center justify-between gap-2 rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 text-xs text-emerald-900">
-                    <span class="min-w-0"><span class="font-semibold">✓ 已確認</span> · ${escapeHtml(c.time)} · ${escapeHtml(c.person)}${c.lab ? ' · ' + escapeHtml(c.lab) : ''}</span>
-                    <button type="button" data-delcheck="${escapeHtml(c.id)}" class="text-rose-600 hover:underline shrink-0">取消</button>
-                </div>`).join('');
-
-            const n = list.length;
-            const badge = document.getElementById('topCheckBadge');
+            document.getElementById('topCheckList').innerHTML = list.map(c => `<div class="flex items-center justify-between gap-2 rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 text-xs text-emerald-900"><span>✓ ${escapeHtml(c.time)} · ${escapeHtml(c.person)}</span><button type="button" data-delcheck="${escapeHtml(c.id)}" class="text-rose-600 hover:underline">取消</button></div>`).join('');
+            const n = list.length, badge = document.getElementById('topCheckBadge');
             badge.textContent = Math.min(n, 2) + '/2';
             badge.className = 'px-2 py-0.5 rounded-full text-xs font-semibold ' + (n >= 2 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700');
-
-            const warn = document.getElementById('topCheckWarn');
-            const hr = now.getHours();
-            let msg, cls = 'text-slate-400';
-            if (n >= 2) { msg = '今日兩次確認已完成'; cls = 'text-emerald-600'; }
-            else if (hr >= 17) { msg = `今日尚缺 ${2 - n} 次確認`; cls = 'text-rose-600 font-semibold'; }
-            else if (hr >= 12 && n < 1) { msg = '今日尚未確認'; cls = 'text-rose-600 font-semibold'; }
-            else msg = '填寫後按「確認」即記錄一次';
-            warn.textContent = msg;
-            warn.className = 'mt-2.5 text-xs ' + cls;
         }
-
         function renderChecks() { renderTopChecks(); }
 
         document.getElementById('checkForm').addEventListener('submit', e => {
             e.preventDefault();
-            const person = ckPerson.value.trim();
-            const qHum = document.getElementById('qHum');
-            const qWater = document.getElementById('qWater');
-            const qLn2 = document.getElementById('qLn2');
-            const hum = numOrNull(qHum.value);
-            const water = numOrNull(qWater.value);
-            const ln2 = numOrNull(qLn2.value);
-
-            if (!ckLab.value) { showToast('請選擇填寫實驗室。', 'error'); return; }
-            if (hum === null && water === null && ln2 === null) {
-                showToast('濕度、水量、液氮高度請至少填寫一項。', 'error'); return;
-            }
-            if (hum !== null && (hum < 0 || hum > 100)) { showToast('濕度需介於 0–100%。', 'error'); qHum.focus(); return; }
-            if (water !== null && (water < 0 || water > 100)) { showToast('水量需介於 0–100%。', 'error'); qWater.focus(); return; }
-            if (ln2 !== null && ln2 < 0) { showToast('液氮桶高度不可為負數。', 'error'); qLn2.focus(); return; }
-            if (!person) { showToast('請選擇操作人。', 'error'); ckPersonSelect.focus(); return; }
-            if (!ckTime.value) { showToast('請填寫維護時間。', 'error'); ckTime.focus(); return; }
-
-            const nowIso = nowLocalInput();
-            const today = todayYMD();
-            maintLogs.push({
-                id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-                recordTime: `${today}T${ckTime.value}`,
-                filledAt: nowIso,
-                person,
-                lab: ckLab.value,
-                humidity: hum,
-                waterPct: water,
-                ln2Cm: ln2,
-                notes: ''
-            });
+            const person = ckPerson.value.trim(), hum = numOrNull(qHum.value), water = numOrNull(qWater.value), ln2 = numOrNull(qLn2.value);
+            if (!ckLab.value) return showToast('請選擇填寫實驗室。', 'error');
+            if (hum === null && water === null && ln2 === null) return showToast('濕度、水量、液氮高度請至少填寫一項。', 'error');
+            if (!person) return showToast('請選擇操作人。', 'error');
+            if (!ckTime.value) return showToast('請填寫維護時間。', 'error');
+            const nowIso = nowLocalInput(), today = todayYMD();
+            maintLogs.push({ id: 'm' + Date.now().toString(36), recordTime: `${today}T${ckTime.value}`, filledAt: nowIso, person, lab: ckLab.value, humidity: hum, waterPct: water, ln2Cm: ln2, notes: '' });
             saveMaint();
-
-            (dailyChecks[today] = dailyChecks[today] || []).push({
-                id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
-                lab: ckLab.value, person, time: ckTime.value, confirmed: true
-            });
+            (dailyChecks[today] = dailyChecks[today] || []).push({ id: 'c' + Date.now().toString(36), lab: ckLab.value, person, time: ckTime.value, confirmed: true });
             saveChecks();
-
-            qHum.value = '';
-            qWater.value = '';
-            qLn2.value = '';
-            resetCkTime();
-            window.renderMaint();
-            renderChecks();
-            showToast('已完成今日確認並記錄維護數值。');
+            qHum.value = ''; qWater.value = ''; qLn2.value = ''; resetCkTime();
+            window.renderMaint(); renderChecks(); showToast('已完成今日確認並記錄維護數值。');
         });
-
         document.getElementById('topCheckList').addEventListener('click', e => {
             const id = e.target.getAttribute && e.target.getAttribute('data-delcheck');
-            if (!id) return;
-            if (!confirm('取消這筆確認紀錄？')) return;
+            if (!id || !confirm('取消這筆確認紀錄？')) return;
             const today = todayYMD();
             dailyChecks[today] = (dailyChecks[today] || []).filter(c => c.id !== id);
-            if (dailyChecks[today].length === 0) delete dailyChecks[today];
+            if (!dailyChecks[today].length) delete dailyChecks[today];
             saveChecks(); renderChecks();
-            showToast('已取消確認。', 'info');
         });
-
         document.getElementById('topOpenMaint').addEventListener('click', () => { switchView('maint'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
         const _renderMaintBase = window.renderMaint;
         window.renderMaint = function () { _renderMaintBase(); renderTopChecks(); };
-
-        window.addEventListener('storage', e => {
-            try {
-                if (e.key === MAINT_KEY) { maintLogs = JSON.parse(e.newValue || '[]'); window.renderMaint(); }
-                if (e.key === CHECK_KEY) { dailyChecks = normalizeChecks(JSON.parse(e.newValue || '{}')); renderChecks(); }
-            } catch (err) { /* ignore */ }
-        });
-
         setInterval(() => { if (!ckTimeTouched) resetCkTime(); renderTopChecks(); }, 60000);
-
         window.renderMaint();
 
         // ============================
-        // 12. 恆溫水槽清理 & 液氮桶補加液氮（僅記錄日期）
+        // 12. 恆溫水槽清理 & 液氮桶補加液氮
         // ============================
-        try {
-            const rawWb = JSON.parse(localStorage.getItem(WB_KEY) || '[]');
-            if (Array.isArray(rawWb)) wbLogs = rawWb.filter(x => x && x.date);
-        } catch (e) { wbLogs = []; }
-        function saveWb() {
-            try { localStorage.setItem(WB_KEY, JSON.stringify(wbLogs)); }
-            catch (e) { showToast('儲存失敗，瀏覽器儲存空間可能已滿。', 'error'); }
-        }
-
-        try {
-            const rawLn2 = JSON.parse(localStorage.getItem(LN2_KEY) || '[]');
-            if (Array.isArray(rawLn2)) ln2Logs = rawLn2.filter(x => x && x.date);
-        } catch (e) { ln2Logs = []; }
-        function saveLn2() {
-            try { localStorage.setItem(LN2_KEY, JSON.stringify(ln2Logs)); }
-            catch (e) { showToast('儲存失敗，瀏覽器儲存空間可能已滿。', 'error'); }
-        }
+        try { const rawWb = JSON.parse(localStorage.getItem(WB_KEY) || '[]'); if (Array.isArray(rawWb)) wbLogs = rawWb.filter(x => x && x.date); } catch (e) { wbLogs = []; }
+        function saveWb() { try { localStorage.setItem(WB_KEY, JSON.stringify(wbLogs)); } catch (e) { showToast('儲存失敗。', 'error'); } }
+        try { const rawLn2 = JSON.parse(localStorage.getItem(LN2_KEY) || '[]'); if (Array.isArray(rawLn2)) ln2Logs = rawLn2.filter(x => x && x.date); } catch (e) { ln2Logs = []; }
+        function saveLn2() { try { localStorage.setItem(LN2_KEY, JSON.stringify(ln2Logs)); } catch (e) { showToast('儲存失敗。', 'error'); } }
 
         function parseYMD(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
         function fmtYMD(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
         function weekStartOf(s) { const d = parseYMD(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return fmtYMD(d); }
-        function weekLabel(ws) {
-            const a = parseYMD(ws), b = parseYMD(ws); b.setDate(b.getDate() + 6);
-            return `${a.getMonth() + 1}/${a.getDate()}–${b.getMonth() + 1}/${b.getDate()}`;
-        }
+        function weekLabel(ws) { const a = parseYMD(ws), b = parseYMD(ws); b.setDate(b.getDate() + 6); return `${a.getMonth() + 1}/${a.getDate()}–${b.getMonth() + 1}/${b.getDate()}`; }
         function shortYMD(s) { return s.replace(/-/g, '/'); }
 
-        const wbDate = document.getElementById('wbDate');
-        const wbPerson = document.getElementById('wbPerson');
-        const wbNotes = document.getElementById('wbNotes');
-        function resetWbDate() { wbDate.value = todayYMD(); }
-        resetWbDate();
-
-        const ln2Date = document.getElementById('ln2Date');
-        const ln2Person = document.getElementById('ln2Person');
-        const ln2Height = document.getElementById('ln2Height');
-        const ln2Notes = document.getElementById('ln2Notes');
-        function resetLn2Date() { ln2Date.value = todayYMD(); }
-        resetLn2Date();
+        const wbDate = document.getElementById('wbDate'), wbPerson = document.getElementById('wbPerson'), wbNotes = document.getElementById('wbNotes');
+        function resetWbDate() { wbDate.value = todayYMD(); } resetWbDate();
+        const ln2Date = document.getElementById('ln2Date'), ln2Person = document.getElementById('ln2Person'), ln2Height = document.getElementById('ln2Height'), ln2Notes = document.getElementById('ln2Notes');
+        function resetLn2Date() { ln2Date.value = todayYMD(); } resetLn2Date();
 
         function renderMaintPersonSelect(sel) {
             const prev = sel.value;
-            sel.innerHTML = '<option value="">請選擇人員</option>' +
-                people.map(x => `<option value="${escapeHtml(x.name)}">${escapeHtml(x.name)}</option>`).join('') +
-                '<option value="__edit">＋ 編輯人員名單…</option>';
+            sel.innerHTML = '<option value="">請選擇人員</option>' + people.map(x => `<option value="${escapeHtml(x.name)}">${escapeHtml(x.name)}</option>`).join('') + '<option value="__edit">＋ 編輯人員名單…</option>';
             sel.value = people.some(x => x.name === prev) ? prev : '';
         }
         function renderWbPerson() { renderMaintPersonSelect(wbPerson); }
         function renderLn2Person() { renderMaintPersonSelect(ln2Person); }
-
-        wbPerson.addEventListener('change', () => {
-            if (wbPerson.value === '__edit') { wbPerson.value = ''; document.getElementById('openLabSettingsBtn').click(); }
-        });
-        ln2Person.addEventListener('change', () => {
-            if (ln2Person.value === '__edit') { ln2Person.value = ''; document.getElementById('openLabSettingsBtn').click(); }
-        });
-        renderWbPerson();
-        renderLn2Person();
-
+        wbPerson.addEventListener('change', () => { if (wbPerson.value === '__edit') { wbPerson.value = ''; document.getElementById('openLabSettingsBtn').click(); } });
+        ln2Person.addEventListener('change', () => { if (ln2Person.value === '__edit') { ln2Person.value = ''; document.getElementById('openLabSettingsBtn').click(); } });
+        renderWbPerson(); renderLn2Person();
         const _refreshPickersBase = refreshPickers;
         refreshPickers = function () { _refreshPickersBase(); renderWbPerson(); renderLn2Person(); };
 
-        function sortedWb() {
-            return [...wbLogs].sort((a, b) => b.date.localeCompare(a.date));
-        }
-        function sortedLn2() {
-            return [...ln2Logs].sort((a, b) => b.date.localeCompare(a.date));
-        }
-
-        // 依日期計算距離上次經過幾天
+        function sortedWb() { return [...wbLogs].sort((a, b) => b.date.localeCompare(a.date)); }
+        function sortedLn2() { return [...ln2Logs].sort((a, b) => b.date.localeCompare(a.date)); }
         function elapsedDaysStatus(lastRecord) {
-            if (!lastRecord) {
-                return { text: '尚無紀錄', cls: 'bg-slate-200 text-slate-600' };
-            }
-            const today = parseYMD(todayYMD());
-            const lastDate = parseYMD(lastRecord.date);
-            const diffDays = Math.floor((today - lastDate) / 86400000);
-
-            let text = '';
-            if (diffDays <= 0) {
-                text = '距離上次：今天';
-            } else {
-                text = `距離上次：${diffDays} 天前`;
-            }
-
-            // 依經過天數自動切換顏色提醒（7天以上紅色、3-6天黃色、3天內綠色）
-            let cls = 'bg-emerald-100 text-emerald-700';
-            if (diffDays >= 7) {
-                cls = 'bg-rose-100 text-rose-700';
-            } else if (diffDays >= 3) {
-                cls = 'bg-amber-100 text-amber-700';
-            }
+            if (!lastRecord) return { text: '尚無紀錄', cls: 'bg-slate-200 text-slate-600' };
+            const diffDays = Math.floor((parseYMD(todayYMD()) - parseYMD(lastRecord.date)) / 86400000);
+            const text = diffDays <= 0 ? '距離上次：今天' : `距離上次：${diffDays} 天前`;
+            const cls = diffDays >= 7 ? 'bg-rose-100 text-rose-700' : (diffDays >= 3 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700');
             return { text, cls };
         }
-
         function renderWaterBath() {
-            const sorted = sortedWb();
-            const last = sorted[0];
-
-            const badge = document.getElementById('wbBadge');
-            const status = elapsedDaysStatus(last);
-            badge.textContent = status.text;
-            badge.className = `px-2 py-0.5 rounded-full text-xs font-semibold ${status.cls}`;
-
-            document.getElementById('wbLast').textContent = last
-                ? `上次清理：${shortYMD(last.date)} · ${last.person}`
-                : '尚無清理紀錄';
-
+            const sorted = sortedWb(), last = sorted[0], status = elapsedDaysStatus(last);
+            const badge = document.getElementById('wbBadge'); badge.textContent = status.text; badge.className = `px-2 py-0.5 rounded-full text-xs font-semibold ${status.cls}`;
+            document.getElementById('wbLast').textContent = last ? `上次清理：${shortYMD(last.date)} · ${last.person}` : '尚無清理紀錄';
             document.getElementById('wbCountBadge').textContent = sorted.length;
             document.getElementById('wbEmpty').classList.toggle('hidden', sorted.length > 0);
-            document.getElementById('wbTableBody').innerHTML = sorted.map(l => `
-                <tr class="hover:bg-slate-50/70">
-                    <td class="px-5 py-3 whitespace-nowrap">${escapeHtml(shortYMD(l.date))}</td>
-                    <td class="px-4 py-3">${escapeHtml(l.person)}</td>
-                    <td class="px-4 py-3 whitespace-nowrap text-slate-500">${escapeHtml(weekLabel(weekStartOf(l.date)))}</td>
-                    <td class="px-4 py-3 text-slate-600">${escapeHtml(l.notes || '')}</td>
-                    <td class="px-4 py-3 text-center"><button type="button" data-wbdel="${escapeHtml(l.id)}" class="text-rose-600 hover:underline text-xs font-medium">刪除</button></td>
-                </tr>`).join('');
+            document.getElementById('wbTableBody').innerHTML = sorted.map(l => `<tr class="hover:bg-slate-50/70"><td class="px-5 py-3">${escapeHtml(shortYMD(l.date))}</td><td class="px-4 py-3">${escapeHtml(l.person)}</td><td class="px-4 py-3 text-slate-500">${escapeHtml(weekLabel(weekStartOf(l.date)))}</td><td class="px-4 py-3 text-slate-600">${escapeHtml(l.notes || '')}</td><td class="px-4 py-3 text-center"><button type="button" data-wbdel="${escapeHtml(l.id)}" class="text-rose-600 hover:underline text-xs">刪除</button></td></tr>`).join('');
         }
-
         function renderLn2Refill() {
-            const sorted = sortedLn2();
-            const last = sorted[0];
-
-            const badge = document.getElementById('ln2Badge');
-            const status = elapsedDaysStatus(last);
-            badge.textContent = status.text;
-            badge.className = `px-2 py-0.5 rounded-full text-xs font-semibold ${status.cls}`;
-
+            const sorted = sortedLn2(), last = sorted[0], status = elapsedDaysStatus(last);
+            const badge = document.getElementById('ln2Badge'); badge.textContent = status.text; badge.className = `px-2 py-0.5 rounded-full text-xs font-semibold ${status.cls}`;
             const lastHeight = (last && last.heightCm !== null && last.heightCm !== undefined) ? ` · ${last.heightCm} cm` : '';
-            document.getElementById('ln2Last').textContent = last
-                ? `上次補加：${shortYMD(last.date)} · ${last.person}${lastHeight}`
-                : '尚無補加紀錄';
-
+            document.getElementById('ln2Last').textContent = last ? `上次補加：${shortYMD(last.date)} · ${last.person}${lastHeight}` : '尚無補加紀錄';
             document.getElementById('ln2CountBadge').textContent = sorted.length;
             document.getElementById('ln2Empty').classList.toggle('hidden', sorted.length > 0);
-            document.getElementById('ln2TableBody').innerHTML = sorted.map(l => `
-                <tr class="hover:bg-slate-50/70">
-                    <td class="px-5 py-3 whitespace-nowrap">${escapeHtml(shortYMD(l.date))}</td>
-                    <td class="px-4 py-3">${escapeHtml(l.person)}</td>
-                    <td class="px-4 py-3 whitespace-nowrap font-medium text-indigo-700">${l.heightCm !== null && l.heightCm !== undefined ? escapeHtml(l.heightCm) + ' cm' : '—'}</td>
-                    <td class="px-4 py-3 whitespace-nowrap text-slate-500">${escapeHtml(weekLabel(weekStartOf(l.date)))}</td>
-                    <td class="px-4 py-3 text-slate-600">${escapeHtml(l.notes || '')}</td>
-                    <td class="px-4 py-3 text-center"><button type="button" data-ln2del="${escapeHtml(l.id)}" class="text-rose-600 hover:underline text-xs font-medium">刪除</button></td>
-                </tr>`).join('');
+            document.getElementById('ln2TableBody').innerHTML = sorted.map(l => `<tr class="hover:bg-slate-50/70"><td class="px-5 py-3">${escapeHtml(shortYMD(l.date))}</td><td class="px-4 py-3">${escapeHtml(l.person)}</td><td class="px-4 py-3 font-medium text-indigo-700">${l.heightCm !== null && l.heightCm !== undefined ? escapeHtml(l.heightCm) + ' cm' : '—'}</td><td class="px-4 py-3 text-slate-500">${escapeHtml(weekLabel(weekStartOf(l.date)))}</td><td class="px-4 py-3 text-slate-600">${escapeHtml(l.notes || '')}</td><td class="px-4 py-3 text-center"><button type="button" data-ln2del="${escapeHtml(l.id)}" class="text-rose-600 hover:underline text-xs">刪除</button></td></tr>`).join('');
         }
 
         document.getElementById('wbForm').addEventListener('submit', e => {
             e.preventDefault();
             const person = wbPerson.value;
-            if (!wbDate.value) { showToast('請填寫清理日期。', 'error'); wbDate.focus(); return; }
-            if (wbDate.value > todayYMD()) { showToast('清理日期不可晚於今天。', 'error'); wbDate.focus(); return; }
-            if (!person || person === '__edit') { showToast('請選擇清理人員。', 'error'); wbPerson.focus(); return; }
-            wbLogs.push({
-                id: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
-                date: wbDate.value, person,
-                notes: wbNotes.value.trim(), filledAt: nowLocalInput()
-            });
-            saveWb();
-            wbNotes.value = '';
-            resetWbDate();
-            renderWaterBath();
-            renderCalendar();
-            showToast('已記錄恆溫水槽清理，並同步顯示於日曆。');
+            if (!wbDate.value || wbDate.value > todayYMD() || !person || person === '__edit') return showToast('請確認清理日期與人員。', 'error');
+            wbLogs.push({ id: 'w' + Date.now().toString(36), date: wbDate.value, person, notes: wbNotes.value.trim(), filledAt: nowLocalInput() });
+            saveWb(); wbNotes.value = ''; resetWbDate(); renderWaterBath(); renderCalendar(); showToast('已記錄恆溫水槽清理。');
         });
 
-             document.getElementById('ln2Form').addEventListener('submit', e => {
+        document.getElementById('ln2Form').addEventListener('submit', e => {
             e.preventDefault();
             const person = ln2Person.value;
             const heightVal = numOrNull(ln2Height.value);
@@ -3256,18 +2377,9 @@
 
             const nowIso = nowLocalInput();
             const notesVal = ln2Notes.value.trim();
-
-            ln2Logs.push({
-                id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
-                date: ln2Date.value,
-                person,
-                heightCm: heightVal,
-                notes: notesVal,
-                filledAt: nowIso
-            });
+            ln2Logs.push({ id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), date: ln2Date.value, person, heightCm: heightVal, notes: notesVal, filledAt: nowIso });
             saveLn2();
 
-            // 若有填寫液氮高度，同步新增一筆至維護紀錄，以更新上方即時卡片與趨勢圖
             if (heightVal !== null) {
                 const timePart = (ln2Date.value === todayYMD()) ? nowIso.slice(11, 16) : '23:59';
                 const labName = (typeof labOfPerson === 'function' ? labOfPerson(person) : '') || '';
@@ -3286,84 +2398,34 @@
                 if (typeof window.renderMaint === 'function') window.renderMaint();
             }
 
-            ln2Height.value = '';
-            ln2Notes.value = '';
-            resetLn2Date();
-            renderLn2Refill();
-            renderCalendar();
-            showToast(heightVal !== null
-                ? '已記錄液氮桶補加，並同步更新液氮高度與日曆。'
-                : '已記錄液氮桶補加，並同步顯示於日曆。');
-        });
-        
-            saveLn2();
-            ln2Height.value = '';
-            ln2Notes.value = '';
-            resetLn2Date();
-            renderLn2Refill();
-            renderCalendar();
-            showToast('已記錄液氮桶補加，並同步顯示於日曆。');
+            ln2Height.value = ''; ln2Notes.value = ''; resetLn2Date();
+            renderLn2Refill(); renderCalendar();
+            showToast(heightVal !== null ? '已記錄液氮桶補加，並同步更新液氮高度與日曆。' : '已記錄液氮桶補加，並同步顯示於日曆。');
         });
 
         document.getElementById('wbTableBody').addEventListener('click', e => {
             const id = e.target.getAttribute && e.target.getAttribute('data-wbdel');
-            if (!id) return;
-            if (!confirm('確定要刪除這筆清理紀錄嗎？')) return;
-            wbLogs = wbLogs.filter(l => l.id !== id);
-            saveWb(); renderWaterBath(); renderCalendar();
-            showToast('已刪除清理紀錄。', 'info');
+            if (!id || !confirm('確定要刪除這筆清理紀錄嗎？')) return;
+            wbLogs = wbLogs.filter(l => l.id !== id); saveWb(); renderWaterBath(); renderCalendar();
         });
-
         document.getElementById('ln2TableBody').addEventListener('click', e => {
             const id = e.target.getAttribute && e.target.getAttribute('data-ln2del');
-            if (!id) return;
-            if (!confirm('確定要刪除這筆補加紀錄嗎？')) return;
-            ln2Logs = ln2Logs.filter(l => l.id !== id);
-            saveLn2(); renderLn2Refill(); renderCalendar();
-            showToast('已刪除補加紀錄。', 'info');
+            if (!id || !confirm('確定要刪除這筆補加紀錄嗎？')) return;
+            ln2Logs = ln2Logs.filter(l => l.id !== id); saveLn2(); renderLn2Refill(); renderCalendar();
         });
 
         document.getElementById('wbCsvBtn').addEventListener('click', () => {
-            if (wbLogs.length === 0) return showToast('目前沒有可匯出的清理紀錄。', 'error');
-            const head = ['清理日期', '清理人員', '所屬週(週一起算)', '備註', '填寫時間'];
-            const rows = [...wbLogs].sort((a, b) => a.date.localeCompare(b.date)).map(l =>
-                [shortYMD(l.date), l.person, weekLabel(weekStartOf(l.date)), l.notes || '', fmtDT(l.filledAt)]);
-            const csv = '\uFEFF' + [head.join(','), ...rows.map(r => r.map(escapeCsvField).join(','))].join('\r\n');
-            const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-            const a = document.createElement('a');
-            a.href = url; a.download = '恆溫水槽清理紀錄.csv';
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('已匯出「恆溫水槽清理紀錄.csv」！');
+            if (!wbLogs.length) return showToast('目前沒有可匯出的清理紀錄。', 'error');
+            const url = URL.createObjectURL(new Blob(['\uFEFF' + [['清理日期', '清理人員', '所屬週(週一起算)', '備註', '填寫時間'].join(','), ...[...wbLogs].sort((a, b) => a.date.localeCompare(b.date)).map(l => [shortYMD(l.date), l.person, weekLabel(weekStartOf(l.date)), l.notes || '', fmtDT(l.filledAt)].map(escapeCsvField).join(','))].join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+            const a = document.createElement('a'); a.href = url; a.download = '恆溫水槽清理紀錄.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
         });
-
         document.getElementById('ln2CsvBtn').addEventListener('click', () => {
-            if (ln2Logs.length === 0) return showToast('目前沒有可匯出的補加紀錄。', 'error');
-            const head = ['補加日期', '補加人員', '液氮高度(cm)', '所屬週(週一起算)', '備註', '填寫時間'];
-            const rows = [...ln2Logs].sort((a, b) => a.date.localeCompare(b.date)).map(l =>
-                [shortYMD(l.date), l.person, l.heightCm ?? '', weekLabel(weekStartOf(l.date)), l.notes || '', fmtDT(l.filledAt)]);
-            const csv = '\uFEFF' + [head.join(','), ...rows.map(r => r.map(escapeCsvField).join(','))].join('\r\n');
-            const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-            const a = document.createElement('a');
-            a.href = url; a.download = '液氮桶補加紀錄.csv';
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('已匯出「液氮桶補加紀錄.csv」！');
+            if (!ln2Logs.length) return showToast('目前沒有可匯出的補加紀錄。', 'error');
+            const url = URL.createObjectURL(new Blob(['\uFEFF' + [['補加日期', '補加人員', '液氮高度(cm)', '所屬週(週一起算)', '備註', '填寫時間'].join(','), ...[...ln2Logs].sort((a, b) => a.date.localeCompare(b.date)).map(l => [shortYMD(l.date), l.person, l.heightCm ?? '', weekLabel(weekStartOf(l.date)), l.notes || '', fmtDT(l.filledAt)].map(escapeCsvField).join(','))].join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+            const a = document.createElement('a'); a.href = url; a.download = '液氮桶補加紀錄.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
         });
 
-        window.addEventListener('storage', e => {
-            if (e.key === WB_KEY) {
-                try { wbLogs = JSON.parse(e.newValue || '[]'); renderWaterBath(); renderCalendar(); } catch (err) { /* ignore */ }
-            }
-            if (e.key === LN2_KEY) {
-                try { ln2Logs = JSON.parse(e.newValue || '[]'); renderLn2Refill(); renderCalendar(); } catch (err) { /* ignore */ }
-            }
-        });
-
-        setInterval(() => { renderWaterBath(); renderLn2Refill(); }, 60000);
-        renderWaterBath();
-        renderLn2Refill();
-        renderCalendar();
+        renderWaterBath(); renderLn2Refill(); renderCalendar();
     </script>
 
     <script type="text/plain" data-app-script>
@@ -3371,280 +2433,80 @@
         // 10. 報帳紀錄
         // ============================
         (function () {
-            const EXP_KEY = 'cell_room_expense_records_v1';
-            const EXP_OPT_KEY = 'cell_room_expense_options_v1';
-            const DEFAULT_OPTS = {
-                vendors: ['賽默飛世爾 Thermo Fisher', '默克 Merck / Sigma-Aldrich', '其他'],
-                categories: ['試劑', '耗材', '儀器', '維修 / 保養', '服務費', '其他']
-            };
-
-            let expenses = [];
-            let expOpts = { vendors: [], categories: [] };
-            let editingId = null;
-
+            const EXP_KEY = 'cell_room_expense_records_v1', EXP_OPT_KEY = 'cell_room_expense_options_v1';
+            const DEFAULT_OPTS = { vendors: ['賽默飛世爾 Thermo Fisher', '默克 Merck / Sigma-Aldrich', '其他'], categories: ['試劑', '耗材', '儀器', '維修 / 保養', '服務費', '其他'] };
+            let expenses = [], expOpts = { vendors: [], categories: [] }, editingId = null;
             function loadExpense() {
-                try {
-                    const raw = JSON.parse(localStorage.getItem(EXP_KEY) || '[]');
-                    expenses = Array.isArray(raw) ? raw : [];
-                } catch (e) { expenses = []; }
-                try {
-                    const o = JSON.parse(localStorage.getItem(EXP_OPT_KEY) || 'null');
-                    if (o && Array.isArray(o.vendors) && Array.isArray(o.categories)) expOpts = o;
-                    else expOpts = JSON.parse(JSON.stringify(DEFAULT_OPTS));
-                } catch (e) { expOpts = JSON.parse(JSON.stringify(DEFAULT_OPTS)); }
+                try { expenses = JSON.parse(localStorage.getItem(EXP_KEY) || '[]'); if (!Array.isArray(expenses)) expenses = []; } catch (e) { expenses = []; }
+                try { const o = JSON.parse(localStorage.getItem(EXP_OPT_KEY) || 'null'); expOpts = (o && Array.isArray(o.vendors) && Array.isArray(o.categories)) ? o : JSON.parse(JSON.stringify(DEFAULT_OPTS)); } catch (e) { expOpts = JSON.parse(JSON.stringify(DEFAULT_OPTS)); }
             }
-            function saveExpense() {
-                try { localStorage.setItem(EXP_KEY, JSON.stringify(expenses)); }
-                catch (e) { showToast('儲存失敗：瀏覽器儲存空間不足或被禁用。', 'error'); }
-            }
-            function saveExpOpts() {
-                try { localStorage.setItem(EXP_OPT_KEY, JSON.stringify(expOpts)); } catch (e) { /* ignore */ }
-            }
-
-            const $ = id => document.getElementById(id);
-            const expTableBody = $('expTableBody');
-            const money = n => 'NT$ ' + Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
-            const ymd = s => String(s || '').replace(/-/g, '/');
-            const newId = () => 'ex-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-
-            function labBadges(labs) {
-                return (labs || []).map(n => {
-                    const t = getLabTheme(n);
-                    return `<span class="inline-block px-2 py-0.5 rounded-md text-xs font-medium ${t.badge}">${escapeHtml(getLabShortName(n))}</span>`;
-                }).join(' ');
-            }
-
-            function refreshLabFilter() {
-                const sel = $('expFilterLab');
-                const prev = sel.value || 'all';
-                sel.innerHTML = '<option value="all">實驗室：全部</option>' +
-                    labTags.map(t => `<option value="${escapeHtml(t.name)}">${escapeHtml(t.name)}</option>`).join('');
-                sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'all';
-            }
-
-            function filteredExpenses() {
-                const q = $('expSearch').value.trim().toLowerCase();
-                const st = $('expFilterStatus').value;
-                const lab = $('expFilterLab').value;
-                const dir = $('expSort').value === 'asc' ? 1 : -1;
-                return expenses.filter(r => {
-                    if (st === 'pending' && r.done) return false;
-                    if (st === 'done' && !r.done) return false;
-                    if (lab !== 'all' && !(r.labs || []).includes(lab)) return false;
-                    if (q) {
-                        const hay = [r.vendor, r.item, r.category, ...(r.labs || [])].join(' ').toLowerCase();
-                        if (!hay.includes(q)) return false;
-                    }
-                    return true;
-                }).sort((a, b) => dir * (a.date.localeCompare(b.date)));
-            }
-
-            function renderSummary() {
-                const pending = expenses.filter(r => !r.done).length;
-                $('expSumAll').textContent = expenses.length + ' 筆';
-                $('expSumPending').textContent = pending + ' 筆';
-                $('expSumDone').textContent = (expenses.length - pending) + ' 筆';
-            }
-
+            function saveExpense() { try { localStorage.setItem(EXP_KEY, JSON.stringify(expenses)); } catch (e) { showToast('儲存失敗。', 'error'); } }
+            function saveExpOpts() { try { localStorage.setItem(EXP_OPT_KEY, JSON.stringify(expOpts)); } catch (e) {} }
+            const $ = id => document.getElementById(id), money = n => 'NT$ ' + Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }), ymd = s => String(s || '').replace(/-/g, '/');
+            function refreshLabFilter() { const sel = $('expFilterLab'), prev = sel.value || 'all'; sel.innerHTML = '<option value="all">實驗室：全部</option>' + labTags.map(t => `<option value="${escapeHtml(t.name)}">${escapeHtml(t.name)}</option>`).join(''); sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'all'; }
             function renderExpense() {
                 refreshLabFilter();
-                const list = filteredExpenses();
-                $('expCountBadge').textContent = list.length;
-                $('expEmpty').classList.toggle('hidden', list.length > 0);
+                const q = $('expSearch').value.trim().toLowerCase(), st = $('expFilterStatus').value, lab = $('expFilterLab').value, dir = $('expSort').value === 'asc' ? 1 : -1;
+                const list = expenses.filter(r => (st !== 'pending' || !r.done) && (st !== 'done' || r.done) && (lab === 'all' || (r.labs || []).includes(lab)) && (!q || [r.vendor, r.item, r.category, ...(r.labs || [])].join(' ').toLowerCase().includes(q))).sort((a, b) => dir * a.date.localeCompare(b.date));
+                $('expCountBadge').textContent = list.length; $('expEmpty').classList.toggle('hidden', list.length > 0);
                 $('expFootSum').textContent = money(list.reduce((t, r) => t + (Number(r.amount) || 0), 0));
-                expTableBody.innerHTML = list.map(r => `
-                    <tr class="hover:bg-slate-50/70 transition">
-                        <td class="px-5 py-3 whitespace-nowrap">${escapeHtml(ymd(r.date))}</td>
-                        <td class="px-4 py-3">${escapeHtml(r.vendor)}</td>
-                        <td class="px-4 py-3">${escapeHtml(r.item)}</td>
-                        <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(r.category)}</td>
-                        <td class="px-4 py-3 text-right font-medium tabular-nums whitespace-nowrap">${escapeHtml(money(r.amount))}</td>
-                        <td class="px-4 py-3"><div class="flex flex-wrap gap-1">${labBadges(r.labs)}</div></td>
-                        <td class="px-4 py-3 text-center">
-                            <button type="button" data-exp-toggle="${escapeHtml(r.id)}"
-                                class="px-2.5 py-1 rounded-full text-xs font-semibold border transition ${r.done ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' : 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'}"
-                                title="點擊切換報帳狀態">${r.done ? '✓ 已報帳' : '未報帳'}</button>
-                        </td>
-                        <td class="px-4 py-3 text-center whitespace-nowrap">
-                            <button type="button" data-exp-edit="${escapeHtml(r.id)}" class="text-teal-600 hover:underline text-xs font-medium mr-2">編輯</button>
-                            <button type="button" data-exp-del="${escapeHtml(r.id)}" class="text-rose-600 hover:underline text-xs font-medium">刪除</button>
-                        </td>
-                    </tr>`).join('');
-                renderSummary();
+                $('expTableBody').innerHTML = list.map(r => `<tr class="hover:bg-slate-50/70"><td class="px-5 py-3">${escapeHtml(ymd(r.date))}</td><td class="px-4 py-3">${escapeHtml(r.vendor)}</td><td class="px-4 py-3">${escapeHtml(r.item)}</td><td class="px-4 py-3">${escapeHtml(r.category)}</td><td class="px-4 py-3 text-right tabular-nums">${escapeHtml(money(r.amount))}</td><td class="px-4 py-3">${escapeHtml((r.labs || []).join('、'))}</td><td class="px-4 py-3 text-center"><button type="button" data-exp-toggle="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-full text-xs font-semibold border ${r.done ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}">${r.done ? '✓ 已報帳' : '未報帳'}</button></td><td class="px-4 py-3 text-center"><button type="button" data-exp-edit="${escapeHtml(r.id)}" class="text-teal-600 hover:underline text-xs mr-2">編輯</button><button type="button" data-exp-del="${escapeHtml(r.id)}" class="text-rose-600 hover:underline text-xs">刪除</button></td></tr>`).join('');
+                const pending = expenses.filter(r => !r.done).length;
+                $('expSumAll').textContent = expenses.length + ' 筆'; $('expSumPending').textContent = pending + ' 筆'; $('expSumDone').textContent = (expenses.length - pending) + ' 筆';
             }
             window.renderExpense = renderExpense;
-
-            // ---- 新增 / 編輯表單 ----
-            function fillSelect(sel, options, current) {
-                const list = [...options];
-                if (current && !list.includes(current)) list.push(current);
-                sel.innerHTML = '<option value="">請選擇</option>' +
-                    list.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
-                sel.value = current || '';
-            }
-
-            function renderLabChecks(selected) {
-                const names = labTags.map(t => t.name);
-                (selected || []).forEach(n => { if (!names.includes(n)) names.push(n); });
-                $('expLabChecks').innerHTML = names.map(n => {
-                    const t = getLabTheme(n);
-                    const on = (selected || []).includes(n);
-                    return `<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-sm cursor-pointer select-none ${t.chip}">
-                        <input type="checkbox" class="exp-lab-cb w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500" value="${escapeHtml(n)}" ${on ? 'checked' : ''}>
-                        <span>${escapeHtml(n)}</span></label>`;
-                }).join('');
-            }
-
-            function showModal(el) { el.classList.remove('hidden'); el.classList.add('flex'); }
-            function hideModal(el) { el.classList.add('hidden'); el.classList.remove('flex'); }
-
+            function showModal(el) { el.classList.remove('hidden'); el.classList.add('flex'); } function hideModal(el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+            function fillSelect(sel, opts, cur) { const list = [...opts]; if (cur && !list.includes(cur)) list.push(cur); sel.innerHTML = '<option value="">請選擇</option>' + list.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join(''); sel.value = cur || ''; }
+            function renderLabChecks(selLabs) { const names = labTags.map(t => t.name); (selLabs || []).forEach(n => { if (!names.includes(n)) names.push(n); }); $('expLabChecks').innerHTML = names.map(n => `<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-sm cursor-pointer ${getLabTheme(n).chip}"><input type="checkbox" class="exp-lab-cb w-4 h-4" value="${escapeHtml(n)}" ${(selLabs || []).includes(n) ? 'checked' : ''}><span>${escapeHtml(n)}</span></label>`).join(''); }
             function openExpModal(id) {
-                editingId = id || null;
-                const r = id ? expenses.find(x => x.id === id) : null;
-                $('expModalTitle').textContent = r ? '編輯報帳' : '新增報帳';
-                $('expDate').value = r ? r.date : getTodayStr();
-                $('expAmount').value = r ? r.amount : '';
-                $('expItem').value = r ? r.item : '';
-                $('expDone').checked = r ? !!r.done : false;
-                fillSelect($('expVendor'), expOpts.vendors, r ? r.vendor : '');
-                fillSelect($('expCategory'), expOpts.categories, r ? r.category : '');
-                renderLabChecks(r ? r.labs : []);
-                $('expFormError').classList.add('hidden');
-                showModal($('expModal'));
+                editingId = id || null; const r = id ? expenses.find(x => x.id === id) : null;
+                $('expModalTitle').textContent = r ? '編輯報帳' : '新增報帳'; $('expDate').value = r ? r.date : getTodayStr(); $('expAmount').value = r ? r.amount : ''; $('expItem').value = r ? r.item : ''; $('expDone').checked = r ? !!r.done : false;
+                fillSelect($('expVendor'), expOpts.vendors, r ? r.vendor : ''); fillSelect($('expCategory'), expOpts.categories, r ? r.category : ''); renderLabChecks(r ? r.labs : []); $('expFormError').classList.add('hidden'); showModal($('expModal'));
             }
-            function closeExpModal() { hideModal($('expModal')); editingId = null; }
-
             $('expNewBtn').addEventListener('click', () => openExpModal(null));
-            $('expModalClose').addEventListener('click', closeExpModal);
-            $('expCancelBtn').addEventListener('click', closeExpModal);
-            $('expModal').addEventListener('click', e => { if (e.target === $('expModal')) closeExpModal(); });
-
+            $('expModalClose').addEventListener('click', () => hideModal($('expModal'))); $('expCancelBtn').addEventListener('click', () => hideModal($('expModal')));
             $('expForm').addEventListener('submit', e => {
                 e.preventDefault();
-                const date = $('expDate').value;
-                const vendor = $('expVendor').value;
-                const category = $('expCategory').value;
-                const item = $('expItem').value.trim();
-                const amountRaw = $('expAmount').value;
+                const date = $('expDate').value, vendor = $('expVendor').value, category = $('expCategory').value, item = $('expItem').value.trim(), amountRaw = $('expAmount').value;
                 const labs = [...document.querySelectorAll('.exp-lab-cb:checked')].map(cb => cb.value);
-                const err = (() => {
-                    if (!date) return '請選擇日期。';
-                    if (!vendor) return '請選擇廠商。';
-                    if (!item) return '請填寫項目。';
-                    if (!category) return '請選擇種類。';
-                    if (amountRaw === '' || isNaN(Number(amountRaw)) || Number(amountRaw) < 0) return '請輸入有效的金額（不可為負數）。';
-                    if (labs.length === 0) return '請至少勾選一個實驗室。';
-                    return '';
-                })();
-                if (err) { $('expFormError').textContent = err; $('expFormError').classList.remove('hidden'); return; }
-
-                const rec = { id: editingId || newId(), date, vendor, item, category, amount: Number(amountRaw), labs, done: $('expDone').checked };
-                if (editingId) {
-                    expenses = expenses.map(x => x.id === editingId ? rec : x);
-                    showToast('已更新報帳紀錄。');
-                } else {
-                    expenses.push(rec);
-                    showToast('已新增報帳紀錄。');
-                }
-                saveExpense();
-                closeExpModal();
-                renderExpense();
+                if (!date || !vendor || !category || !item || amountRaw === '' || Number(amountRaw) < 0 || !labs.length) { $('expFormError').textContent = '請完整填寫報帳資料。'; $('expFormError').classList.remove('hidden'); return; }
+                const rec = { id: editingId || ('ex-' + Date.now().toString(36)), date, vendor, item, category, amount: Number(amountRaw), labs, done: $('expDone').checked };
+                expenses = editingId ? expenses.map(x => x.id === editingId ? rec : x) : [...expenses, rec];
+                saveExpense(); hideModal($('expModal')); renderExpense(); showToast('已儲存報帳紀錄。');
             });
-
-            // ---- 表格內操作 ----
-            expTableBody.addEventListener('click', e => {
-                const t = e.target.closest('button');
-                if (!t) return;
-                const tog = t.getAttribute('data-exp-toggle');
-                const edit = t.getAttribute('data-exp-edit');
-                const del = t.getAttribute('data-exp-del');
-                if (tog) {
-                    const r = expenses.find(x => x.id === tog);
-                    if (r) { r.done = !r.done; saveExpense(); renderExpense(); showToast(r.done ? '已標記為「已報帳」。' : '已標記為「未報帳」。', 'info'); }
-                } else if (edit) {
-                    openExpModal(edit);
-                } else if (del) {
-                    if (!confirm('確定要刪除這筆報帳紀錄嗎？')) return;
-                    expenses = expenses.filter(x => x.id !== del);
-                    saveExpense(); renderExpense();
-                    showToast('已刪除報帳紀錄。', 'info');
-                }
+            $('expTableBody').addEventListener('click', e => {
+                const t = e.target.closest('button'); if (!t) return;
+                const tog = t.getAttribute('data-exp-toggle'), edit = t.getAttribute('data-exp-edit'), del = t.getAttribute('data-exp-del');
+                if (tog) { const r = expenses.find(x => x.id === tog); if (r) { r.done = !r.done; saveExpense(); renderExpense(); } }
+                else if (edit) openExpModal(edit);
+                else if (del && confirm('確定要刪除這筆報帳紀錄嗎？')) { expenses = expenses.filter(x => x.id !== del); saveExpense(); renderExpense(); }
             });
-
-            ['expSearch', 'expFilterStatus', 'expFilterLab', 'expSort'].forEach(id => {
-                $(id).addEventListener('input', renderExpense);
-                $(id).addEventListener('change', renderExpense);
-            });
-
-            // ---- 選項管理 ----
+            ['expSearch', 'expFilterStatus', 'expFilterLab', 'expSort'].forEach(id => { $(id).addEventListener('input', renderExpense); $(id).addEventListener('change', renderExpense); });
             function renderOptChips() {
-                const chip = (type, name, i) => `<span class="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-lg bg-slate-100 border border-slate-200 text-sm text-slate-700">${escapeHtml(name)}
-                    <button type="button" data-opt-type="${type}" data-opt-idx="${i}" class="w-5 h-5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 leading-none" title="刪除">&times;</button></span>`;
-                $('expVendorChips').innerHTML = expOpts.vendors.map((n, i) => chip('vendors', n, i)).join('') || '<span class="text-xs text-slate-400">尚無選項</span>';
-                $('expCategoryChips').innerHTML = expOpts.categories.map((n, i) => chip('categories', n, i)).join('') || '<span class="text-xs text-slate-400">尚無選項</span>';
+                const chip = (type, name, i) => `<span class="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-lg bg-slate-100 border text-sm">${escapeHtml(name)}<button type="button" data-opt-type="${type}" data-opt-idx="${i}" class="px-1 text-rose-600">&times;</button></span>`;
+                $('expVendorChips').innerHTML = expOpts.vendors.map((n, i) => chip('vendors', n, i)).join('');
+                $('expCategoryChips').innerHTML = expOpts.categories.map((n, i) => chip('categories', n, i)).join('');
             }
-            function addOpt(type, inputId) {
-                const input = $(inputId);
-                const v = input.value.trim();
-                if (!v) return;
-                if (expOpts[type].includes(v)) return showToast('此選項已存在。', 'error');
-                expOpts[type].push(v);
-                saveExpOpts();
-                input.value = '';
-                renderOptChips();
-            }
+            function addOpt(type, inputId) { const v = $(inputId).value.trim(); if (!v || expOpts[type].includes(v)) return; expOpts[type].push(v); saveExpOpts(); $(inputId).value = ''; renderOptChips(); }
             $('expOptionsBtn').addEventListener('click', () => { renderOptChips(); showModal($('expOptModal')); });
             $('expOptClose').addEventListener('click', () => hideModal($('expOptModal')));
-            $('expOptModal').addEventListener('click', e => { if (e.target === $('expOptModal')) hideModal($('expOptModal')); });
-            $('expVendorAdd').addEventListener('click', () => addOpt('vendors', 'expVendorNew'));
-            $('expCategoryAdd').addEventListener('click', () => addOpt('categories', 'expCategoryNew'));
-            $('expVendorNew').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addOpt('vendors', 'expVendorNew'); } });
-            $('expCategoryNew').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addOpt('categories', 'expCategoryNew'); } });
-            $('expOptModal').addEventListener('click', e => {
-                const b = e.target.closest('button[data-opt-type]');
-                if (!b) return;
-                expOpts[b.getAttribute('data-opt-type')].splice(Number(b.getAttribute('data-opt-idx')), 1);
-                saveExpOpts(); renderOptChips();
-            });
-
-            // ---- 匯出 / 複製 ----
+            $('expVendorAdd').addEventListener('click', () => addOpt('vendors', 'expVendorNew')); $('expCategoryAdd').addEventListener('click', () => addOpt('categories', 'expCategoryNew'));
+            $('expOptModal').addEventListener('click', e => { const b = e.target.closest('button[data-opt-type]'); if (!b) return; expOpts[b.getAttribute('data-opt-type')].splice(Number(b.getAttribute('data-opt-idx')), 1); saveExpOpts(); renderOptChips(); });
             const HEAD = ['日期', '廠商', '項目', '種類', '金額', '實驗室', '是否已報帳'];
-            function exportRows() {
-                return [...expenses].sort((a, b) => a.date.localeCompare(b.date)).map(r =>
-                    [ymd(r.date), r.vendor, r.item, r.category, r.amount, (r.labs || []).join('、'), r.done ? '是' : '否']);
-            }
+            const exportRows = () => [...expenses].sort((a, b) => a.date.localeCompare(b.date)).map(r => [ymd(r.date), r.vendor, r.item, r.category, r.amount, (r.labs || []).join('、'), r.done ? '是' : '否']);
             $('expCsvBtn').addEventListener('click', () => {
-                if (expenses.length === 0) return showToast('目前沒有可匯出的報帳紀錄。', 'error');
-                const csv = '\uFEFF' + [HEAD.join(','), ...exportRows().map(r => r.map(escapeCsvField).join(','))].join('\r\n');
-                const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-                const a = document.createElement('a');
-                a.href = url; a.download = '報帳紀錄.csv';
-                document.body.appendChild(a); a.click(); document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('已匯出「報帳紀錄.csv」！');
+                if (!expenses.length) return showToast('目前沒有可匯出的報帳紀錄。', 'error');
+                const url = URL.createObjectURL(new Blob(['\uFEFF' + [HEAD.join(','), ...exportRows().map(r => r.map(escapeCsvField).join(','))].join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+                const a = document.createElement('a'); a.href = url; a.download = '報帳紀錄.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
             });
             $('expCopyBtn').addEventListener('click', () => {
-                if (expenses.length === 0) return showToast('目前沒有可複製的報帳紀錄。', 'error');
-                const clean = v => String(v ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ');
-                const text = [HEAD.join('\t'), ...exportRows().map(r => r.map(clean).join('\t'))].join('\n');
-                const ta = document.createElement('textarea');
-                ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
-                document.body.appendChild(ta); ta.select();
-                try { document.execCommand('copy'); showToast('已複製表格！可直接貼上至 Google 試算表。'); }
-                catch (err) { showToast('複製失敗，請改用「匯出 CSV」功能。', 'error'); }
-                finally { document.body.removeChild(ta); }
+                if (!expenses.length) return showToast('目前沒有可複製的報帳紀錄。', 'error');
+                const ta = document.createElement('textarea'); ta.value = [HEAD.join('\t'), ...exportRows().map(r => r.map(v => String(v ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ')).join('\t'))].join('\n');
+                ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('已複製表格！');
             });
-
-            // 跨視窗同步
-            window.addEventListener('storage', e => {
-                if (e.key === EXP_KEY || e.key === EXP_OPT_KEY) { loadExpense(); renderExpense(); }
-            });
-
-            loadExpense();
-            window.addEventListener('DOMContentLoaded', renderExpense);
+            loadExpense(); window.addEventListener('DOMContentLoaded', renderExpense);
         })();
     </script>
-
 
     <script type="text/plain" data-app-script>
         // ============================
@@ -3652,314 +2514,103 @@
         // ============================
         (function () {
             const CRYO_KEY = 'cell_room_cryo_records_v1';
-            let cryoRecords = [];
-            let editingCryoId = null;
-
-            // 在整份程式最前面就綁定「新增凍管」：就算後面哪一行出錯，按鈕仍然有作用，且錯誤會顯示出來
-            document.addEventListener('click', function (e) {
-                var btn = e.target.closest && e.target.closest('#cryoNewBtn');
-                if (!btn) return;
-                try { openCryoModal(null); }
-                catch (err) {
-                    console.error(err);
-                    showToast('開啟「新增凍管」視窗失敗：' + ((err && err.message) || err), 'error');
-                }
-            });
-
-            function loadCryo() {
-                try {
-                    const raw = JSON.parse(localStorage.getItem(CRYO_KEY) || '[]');
-                    cryoRecords = Array.isArray(raw) ? raw : [];
-                } catch (e) { cryoRecords = []; }
-            }
-            function saveCryo() {
-                try { localStorage.setItem(CRYO_KEY, JSON.stringify(cryoRecords)); }
-                catch (e) { showToast('儲存失敗：瀏覽器儲存空間不足或被禁用。', 'error'); }
-            }
-
-            const $ = id => document.getElementById(id);
-            const cryoTableBody = $('cryoTableBody');
-            const ymd = s => String(s || '').replace(/-/g, '/');
-            const newId = () => 'cr-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-
-            function refreshCryoLabFilter() {
-                const sel = $('cryoFilterLab');
-                const prev = sel.value || 'all';
-                const names = new Set(labTags.map(t => t.name));
-                cryoRecords.forEach(r => { if (r.lab) names.add(r.lab); });
-                sel.innerHTML = '<option value="all">擁有實驗室：全部</option>' +
-                    [...names].map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
-                sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'all';
-            }
-
-            function renderCryoPersonSelect(selected) {
-                const sel = $('cryoPerson');
-                const list = people.map(x => x.name);
-                if (selected && !list.includes(selected)) list.push(selected);
-                sel.innerHTML = '<option value="">請選擇人員</option>' +
-                    list.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('') +
-                    '<option value="__edit">＋ 編輯人員名單…</option>';
-                sel.value = selected || '';
-            }
-
-            function filteredCryo() {
-                const q = $('cryoSearch').value.trim().toLowerCase();
-                const lab = $('cryoFilterLab').value;
-                const dir = $('cryoSort').value === 'asc' ? 1 : -1;
-                return cryoRecords.filter(r => {
-                    if (lab !== 'all' && r.lab !== lab) return false;
-                    if (q) {
-                        const hay = [r.date, r.content, r.lab, r.person, r.notes || ''].join(' ').toLowerCase();
-                        if (!hay.includes(q)) return false;
-                    }
-                    return true;
-                }).sort((a, b) => dir * String(a.date || '').localeCompare(String(b.date || '')));
-            }
-
-            function renderCryoSummary() {
-                const labsSet = new Set(cryoRecords.map(r => r.lab).filter(Boolean));
-                const curMonth = getTodayStr().slice(0, 7);
-                const monthCount = cryoRecords.filter(r => String(r.date || '').startsWith(curMonth)).length;
-                $('cryoSumAll').textContent = cryoRecords.length + ' 筆';
-                $('cryoSumLabs').textContent = labsSet.size + ' 間';
-                $('cryoSumMonth').textContent = monthCount + ' 筆';
-            }
-
+            let cryoRecords = [], editingCryoId = null;
+            document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#cryoNewBtn')) openCryoModal(null); });
+            function loadCryo() { try { cryoRecords = JSON.parse(localStorage.getItem(CRYO_KEY) || '[]'); if (!Array.isArray(cryoRecords)) cryoRecords = []; } catch (e) { cryoRecords = []; } }
+            function saveCryo() { try { localStorage.setItem(CRYO_KEY, JSON.stringify(cryoRecords)); } catch (e) { showToast('儲存失敗。', 'error'); } }
+            const $ = id => document.getElementById(id), ymd = s => String(s || '').replace(/-/g, '/');
+            function refreshCryoLabFilter() { const sel = $('cryoFilterLab'), prev = sel.value || 'all', names = new Set(labTags.map(t => t.name)); cryoRecords.forEach(r => { if (r.lab) names.add(r.lab); }); sel.innerHTML = '<option value="all">擁有實驗室：全部</option>' + [...names].map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join(''); sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'all'; }
+            function renderCryoPersonSelect(selected) { const sel = $('cryoPerson'), list = people.map(x => x.name); if (selected && !list.includes(selected)) list.push(selected); sel.innerHTML = '<option value="">請選擇人員</option>' + list.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('') + '<option value="__edit">＋ 編輯人員名單…</option>'; sel.value = selected || ''; }
             function renderCryo() {
                 refreshCryoLabFilter();
-                const list = filteredCryo();
-                $('cryoCountBadge').textContent = list.length;
-                $('cryoEmpty').classList.toggle('hidden', list.length > 0);
-                cryoTableBody.innerHTML = list.map(r => {
+                const q = $('cryoSearch').value.trim().toLowerCase(), lab = $('cryoFilterLab').value, dir = $('cryoSort').value === 'asc' ? 1 : -1;
+                const list = cryoRecords.filter(r => (lab === 'all' || r.lab === lab) && (!q || [r.date, r.content, r.lab, r.person, r.notes || ''].join(' ').toLowerCase().includes(q))).sort((a, b) => dir * String(a.date || '').localeCompare(String(b.date || '')));
+                $('cryoCountBadge').textContent = list.length; $('cryoEmpty').classList.toggle('hidden', list.length > 0);
+                $('cryoTableBody').innerHTML = list.map(r => {
                     const theme = getLabTheme(r.lab);
-                    return `
-                    <tr class="hover:bg-slate-50/70 transition">
-                        <td class="px-5 py-3 whitespace-nowrap font-medium text-slate-900">${escapeHtml(ymd(r.date))}</td>
-                        <td class="px-4 py-3 text-slate-800 whitespace-pre-wrap">${escapeHtml(r.content)}</td>
-                        <td class="px-4 py-3">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-medium ${theme.badge}">
-                                <span class="w-1.5 h-1.5 rounded-full ${theme.dot}"></span>
-                                ${escapeHtml(r.lab)}
-                            </span>
-                        </td>
-                        <td class="px-4 py-3 whitespace-nowrap font-medium text-slate-700">${escapeHtml(r.person)}</td>
-                        <td class="px-4 py-3 text-slate-500 text-xs">${r.notes ? escapeHtml(r.notes) : '<span class="text-slate-300">—</span>'}</td>
-                        <td class="px-4 py-3 text-center whitespace-nowrap">
-                            <button type="button" data-cryo-edit="${escapeHtml(r.id)}" class="text-indigo-600 hover:underline text-xs font-medium mr-2">編輯</button>
-                            <button type="button" data-cryo-del="${escapeHtml(r.id)}" class="text-rose-600 hover:underline text-xs font-medium">刪除</button>
-                        </td>
-                    </tr>`;
+                    return `<tr class="hover:bg-slate-50/70"><td class="px-5 py-3 font-medium">${escapeHtml(ymd(r.date))}</td><td class="px-4 py-3 whitespace-pre-wrap">${escapeHtml(r.content)}</td><td class="px-4 py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-medium ${theme.badge}">${escapeHtml(r.lab)}</span></td><td class="px-4 py-3">${escapeHtml(r.person)}</td><td class="px-4 py-3 text-xs text-slate-500">${r.notes ? escapeHtml(r.notes) : '—'}</td><td class="px-4 py-3 text-center"><button type="button" data-cryo-edit="${escapeHtml(r.id)}" class="text-indigo-600 hover:underline text-xs mr-2">編輯</button><button type="button" data-cryo-del="${escapeHtml(r.id)}" class="text-rose-600 hover:underline text-xs">刪除</button></td></tr>`;
                 }).join('');
-                renderCryoSummary();
+                $('cryoSumAll').textContent = cryoRecords.length + ' 筆';
+                $('cryoSumLabs').textContent = new Set(cryoRecords.map(r => r.lab).filter(Boolean)).size + ' 間';
+                $('cryoSumMonth').textContent = cryoRecords.filter(r => String(r.date || '').startsWith(getTodayStr().slice(0, 7))).length + ' 筆';
             }
             window.renderCryo = renderCryo;
-
             function showModal(el) { el.classList.remove('hidden'); el.classList.add('flex'); el.style.display = 'flex'; }
             function hideModal(el) { el.classList.add('hidden'); el.classList.remove('flex'); el.style.display = 'none'; }
-
             function openCryoModal(id) {
-                editingCryoId = id || null;
-                const r = id ? cryoRecords.find(x => x.id === id) : null;
-                $('cryoModalTitle').textContent = r ? '編輯凍管紀錄' : '新增凍管紀錄';
-                $('cryoDate').value = r ? r.date : getTodayStr();
-                $('cryoLab').value = r ? r.lab : '';
-                $('cryoContent').value = r ? r.content : '';
-                $('cryoNotes').value = r ? (r.notes || '') : '';
-                renderCryoPersonSelect(r ? r.person : '');
-                $('cryoFormError').classList.add('hidden');
-                showModal($('cryoModal'));
+                editingCryoId = id || null; const r = id ? cryoRecords.find(x => x.id === id) : null;
+                $('cryoModalTitle').textContent = r ? '編輯凍管紀錄' : '新增凍管紀錄'; $('cryoDate').value = r ? r.date : getTodayStr(); $('cryoLab').value = r ? r.lab : ''; $('cryoContent').value = r ? r.content : ''; $('cryoNotes').value = r ? (r.notes || '') : '';
+                renderCryoPersonSelect(r ? r.person : ''); $('cryoFormError').classList.add('hidden'); showModal($('cryoModal'));
             }
-            function closeCryoModal() { hideModal($('cryoModal')); editingCryoId = null; }
-
-            $('cryoPerson').addEventListener('change', () => {
-                const v = $('cryoPerson').value;
-                if (v === '__edit') {
-                    $('cryoPerson').value = '';
-                    document.getElementById('openLabSettingsBtn').click();
-                    return;
-                }
-                if (v && typeof labOfPerson === 'function') {
-                    const lab = labOfPerson(v);
-                    if (lab && !$('cryoLab').value.trim()) $('cryoLab').value = lab;
-                }
-            });
-
-            $('cryoModalClose').addEventListener('click', closeCryoModal);
-            $('cryoCancelBtn').addEventListener('click', closeCryoModal);
-            $('cryoModal').addEventListener('click', e => { if (e.target === $('cryoModal')) closeCryoModal(); });
-
+            $('cryoPerson').addEventListener('change', () => { const v = $('cryoPerson').value; if (v === '__edit') { $('cryoPerson').value = ''; document.getElementById('openLabSettingsBtn').click(); return; } if (v && typeof labOfPerson === 'function' && !$('cryoLab').value.trim()) $('cryoLab').value = labOfPerson(v) || ''; });
+            $('cryoModalClose').addEventListener('click', () => hideModal($('cryoModal'))); $('cryoCancelBtn').addEventListener('click', () => hideModal($('cryoModal')));
             $('cryoForm').addEventListener('submit', e => {
                 e.preventDefault();
-                const date = $('cryoDate').value;
-                const person = $('cryoPerson').value.trim();
-                const lab = $('cryoLab').value.trim();
-                const content = $('cryoContent').value.trim();
-                const notes = $('cryoNotes').value.trim();
-
-                const err = (() => {
-                    if (!date) return '請選擇凍管日期。';
-                    if (!person || person === '__edit') return '請選擇人員名稱。';
-                    if (!lab) return '請選擇或輸入擁有實驗室。';
-                    if (!content) return '請填寫凍管內容。';
-                    return '';
-                })();
-                if (err) {
-                    $('cryoFormError').textContent = err;
-                    $('cryoFormError').classList.remove('hidden');
-                    return;
-                }
-
-                const rec = { id: editingCryoId || newId(), date, content, lab, person, notes };
-                if (editingCryoId) {
-                    cryoRecords = cryoRecords.map(x => x.id === editingCryoId ? rec : x);
-                    showToast('已更新凍管紀錄。');
-                } else {
-                    cryoRecords.push(rec);
-                    showToast('已新增凍管紀錄。');
-                }
-                saveCryo();
-                closeCryoModal();
-                renderCryo();
+                const date = $('cryoDate').value, person = $('cryoPerson').value.trim(), lab = $('cryoLab').value.trim(), content = $('cryoContent').value.trim(), notes = $('cryoNotes').value.trim();
+                if (!date || !person || person === '__edit' || !lab || !content) { $('cryoFormError').textContent = '請完整填寫凍管資料。'; $('cryoFormError').classList.remove('hidden'); return; }
+                const rec = { id: editingCryoId || ('cr-' + Date.now().toString(36)), date, content, lab, person, notes };
+                cryoRecords = editingCryoId ? cryoRecords.map(x => x.id === editingCryoId ? rec : x) : [...cryoRecords, rec];
+                saveCryo(); hideModal($('cryoModal')); renderCryo(); showToast('已儲存凍管紀錄。');
             });
-
-            cryoTableBody.addEventListener('click', e => {
-                const t = e.target.closest('button');
-                if (!t) return;
-                const edit = t.getAttribute('data-cryo-edit');
-                const del = t.getAttribute('data-cryo-del');
-                if (edit) {
-                    openCryoModal(edit);
-                } else if (del) {
-                    if (!confirm('確定要刪除這筆凍管紀錄嗎？')) return;
-                    cryoRecords = cryoRecords.filter(x => x.id !== del);
-                    saveCryo();
-                    renderCryo();
-                    showToast('已刪除凍管紀錄。', 'info');
-                }
+            $('cryoTableBody').addEventListener('click', e => {
+                const t = e.target.closest('button'); if (!t) return;
+                const edit = t.getAttribute('data-cryo-edit'), del = t.getAttribute('data-cryo-del');
+                if (edit) openCryoModal(edit); else if (del && confirm('確定要刪除這筆凍管紀錄嗎？')) { cryoRecords = cryoRecords.filter(x => x.id !== del); saveCryo(); renderCryo(); }
             });
-
-            ['cryoSearch', 'cryoFilterLab', 'cryoSort'].forEach(id => {
-                $(id).addEventListener('input', renderCryo);
-                $(id).addEventListener('change', renderCryo);
-            });
-
+            ['cryoSearch', 'cryoFilterLab', 'cryoSort'].forEach(id => { $(id).addEventListener('input', renderCryo); $(id).addEventListener('change', renderCryo); });
             const HEAD = ['凍管日期', '凍管內容', '擁有實驗室', '人員名稱', '備註'];
-            function exportRows() {
-                return [...cryoRecords].sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))).map(r =>
-                    [ymd(r.date), r.content, r.lab, r.person, r.notes || '']);
-            }
+            const exportRows = () => [...cryoRecords].sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))).map(r => [ymd(r.date), r.content, r.lab, r.person, r.notes || '']);
             $('cryoCsvBtn').addEventListener('click', () => {
-                if (cryoRecords.length === 0) return showToast('目前沒有可匯出的凍管紀錄。', 'error');
-                const csv = '\uFEFF' + [HEAD.join(','), ...exportRows().map(r => r.map(escapeCsvField).join(','))].join('\r\n');
-                const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-                const a = document.createElement('a');
-                a.href = url; a.download = '凍管紀錄.csv';
-                document.body.appendChild(a); a.click(); document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('已匯出「凍管紀錄.csv」！');
+                if (!cryoRecords.length) return showToast('目前沒有可匯出的凍管紀錄。', 'error');
+                const url = URL.createObjectURL(new Blob(['\uFEFF' + [HEAD.join(','), ...exportRows().map(r => r.map(escapeCsvField).join(','))].join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+                const a = document.createElement('a'); a.href = url; a.download = '凍管紀錄.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
             });
             $('cryoCopyBtn').addEventListener('click', () => {
-                if (cryoRecords.length === 0) return showToast('目前沒有可複製的凍管紀錄。', 'error');
-                const clean = v => String(v ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ');
-                const text = [HEAD.join('\t'), ...exportRows().map(r => r.map(clean).join('\t'))].join('\n');
-                const ta = document.createElement('textarea');
-                ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
-                document.body.appendChild(ta); ta.select();
-                try { document.execCommand('copy'); showToast('已複製表格！可直接貼上至 Google 試算表。'); }
-                catch (err) { showToast('複製失敗，請改用「匯出 CSV」功能。', 'error'); }
-                finally { document.body.removeChild(ta); }
+                if (!cryoRecords.length) return showToast('目前沒有可複製的凍管紀錄。', 'error');
+                const ta = document.createElement('textarea'); ta.value = [HEAD.join('\t'), ...exportRows().map(r => r.map(v => String(v ?? '').replace(/\t/g, ' ').replace(/\r?\n/g, ' ')).join('\t'))].join('\n');
+                ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('已複製表格！');
             });
-
-            window.addEventListener('storage', e => {
-                if (e.key === CRYO_KEY) { loadCryo(); renderCryo(); }
-            });
-
-            loadCryo();
-            window.addEventListener('DOMContentLoaded', renderCryo);
+            loadCryo(); window.addEventListener('DOMContentLoaded', renderCryo);
         })();
     </script>
 
     <script type="text/plain" data-app-script>
         // ============================
-        // 12. 實驗室單選選項（預約、凍管紀錄、編輯實驗室）
+        // 12. 實驗室單選選項
         // ============================
         (function () {
             const nativeValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
             const groups = [];
-
-            function labNames(current) {
-                const names = labTags.map(t => t.name);
-                if (current && !names.includes(current)) names.push(current);   // 舊資料的實驗室名稱也保留可選
-                return names;
-            }
-
+            function labNames(current) { const names = labTags.map(t => t.name); if (current && !names.includes(current)) names.push(current); return names; }
             function enhance(input, opts) {
                 if (!input || input.dataset.labChips) return;
-                input.dataset.labChips = '1';
-                input.removeAttribute('required');
-                input.removeAttribute('list');
-                input.style.display = 'none';
-                input.tabIndex = -1;
-
-                const box = document.createElement('div');
-                box.className = 'flex flex-wrap gap-2';
-                box.setAttribute('role', 'radiogroup');
-                input.insertAdjacentElement('afterend', box);
+                input.dataset.labChips = '1'; input.removeAttribute('required'); input.removeAttribute('list'); input.style.display = 'none'; input.tabIndex = -1;
+                const box = document.createElement('div'); box.className = 'flex flex-wrap gap-2'; box.setAttribute('role', 'radiogroup'); input.insertAdjacentElement('afterend', box);
                 const g = { input, box };
-
                 g.render = function () {
-                    const cur = nativeValue.get.call(input).trim();
-                    const names = labNames(cur);
+                    const cur = nativeValue.get.call(input).trim(), names = labNames(cur);
                     box.innerHTML = names.length ? names.map(n => {
-                        const t = getLabTheme(n);
-                        const on = n === cur;
-                        return `<button type="button" role="radio" aria-checked="${on}" data-lab="${escapeHtml(n)}"
-                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-sm select-none ${t.chip} ${on ? 'ring-2 ring-offset-1 ring-slate-500' : ''}">
-                            <span class="w-4 h-4 shrink-0 rounded-full border border-slate-400 bg-white flex items-center justify-center">${on ? '<span class="w-2 h-2 rounded-full bg-slate-700"></span>' : ''}</span>
-                            <span>${escapeHtml(n)}</span></button>`;
-                    }).join('') : '<span class="text-xs text-slate-400">尚未設定實驗室，請先到「編輯色標與人員」新增。</span>';
+                        const t = getLabTheme(n), on = n === cur;
+                        return `<button type="button" role="radio" aria-checked="${on}" data-lab="${escapeHtml(n)}" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-sm select-none ${t.chip} ${on ? 'ring-2 ring-offset-1 ring-slate-500' : ''}"><span class="w-4 h-4 shrink-0 rounded-full border border-slate-400 bg-white flex items-center justify-center">${on ? '<span class="w-2 h-2 rounded-full bg-slate-700"></span>' : ''}</span><span>${escapeHtml(n)}</span></button>`;
+                    }).join('') : '<span class="text-xs text-slate-400">尚未設定實驗室。</span>';
                 };
-
                 box.addEventListener('click', e => {
-                    const b = e.target.closest('button[data-lab]');
-                    if (!b) return;
-                    const name = b.getAttribute('data-lab');
-                    const cur = nativeValue.get.call(input).trim();
+                    const b = e.target.closest('button[data-lab]'); if (!b) return;
+                    const name = b.getAttribute('data-lab'), cur = nativeValue.get.call(input).trim();
                     nativeValue.set.call(input, (cur === name && opts.clearable) ? '' : name);
-                    g.render();
-                    input.dispatchEvent(new Event('input', { bubbles: true }));
-                    input.dispatchEvent(new Event('change', { bubbles: true }));
+                    g.render(); input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true }));
                 });
-
-                // 其他程式碼用 .value = '...' 設定實驗室時（例如開啟編輯、選到人員自動帶入），畫面同步更新
-                Object.defineProperty(input, 'value', {
-                    configurable: true,
-                    get() { return nativeValue.get.call(this); },
-                    set(v) { nativeValue.set.call(this, v); g.render(); }
-                });
-                const form = input.closest('form');
-                if (form) form.addEventListener('reset', () => setTimeout(g.render, 0));
-
-                groups.push(g);
-                g.render();
+                Object.defineProperty(input, 'value', { configurable: true, get() { return nativeValue.get.call(this); }, set(v) { nativeValue.set.call(this, v); g.render(); } });
+                const form = input.closest('form'); if (form) form.addEventListener('reset', () => setTimeout(g.render, 0));
+                groups.push(g); g.render();
             }
-
             enhance(document.getElementById('labInput'), { clearable: false });
             enhance(document.getElementById('cryoLab'), { clearable: false });
-
-            // 「編輯實驗室」視窗是第一次開啟時才建立，所以等它出現後再套用；允許再點一次取消（清除實驗室）
-            function tryEditLab() {
-                const el = document.getElementById('editLabInput');
-                if (el && !el.dataset.labChips) enhance(el, { clearable: true });
-            }
-            tryEditLab();
-            new MutationObserver(tryEditLab).observe(document.body, { childList: true });
-
-            // 實驗室名單（色標）被編輯後，選項同步更新
+            function tryEditLab() { const el = document.getElementById('editLabInput'); if (el && !el.dataset.labChips) enhance(el, { clearable: true }); }
+            tryEditLab(); new MutationObserver(tryEditLab).observe(document.body, { childList: true });
             const _renderLabLegendBase2 = renderLabLegendAndOptions;
             renderLabLegendAndOptions = function () { _renderLabLegendBase2(); groups.forEach(g => g.render()); };
         })();
     </script>
-
 </body>
 </html>
