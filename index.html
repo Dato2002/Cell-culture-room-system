@@ -1703,7 +1703,38 @@
                     s.textContent = src.textContent;
                     document.body.appendChild(s);
                 });
-                window.dispatchEvent(new Event('DOMContentLoaded'));
+                                window.dispatchEvent(new Event('DOMContentLoaded'));
+
+                // 自動將登入者姓名帶入人員名單並預設選取
+                const loginName = String((myProfile && myProfile.display_name) || '').trim();
+                if (loginName && typeof people !== 'undefined' && Array.isArray(people)) {
+                    let changed = false;
+                    let person = people.find(p => p && String(p.name || '').trim() === loginName);
+                    if (!person) {
+                        const matchedLab = (typeof labTags !== 'undefined' && Array.isArray(labTags) && myProfile.lab)
+                            ? labTags.find(t => t.name === myProfile.lab || String(myProfile.lab).includes(t.name) || t.name.includes(myProfile.lab))
+                            : null;
+                        person = {
+                            id: 'p-auth-' + uid.slice(0, 8),
+                            name: loginName,
+                            labId: matchedLab ? matchedLab.id : ''
+                        };
+                        people.push(person);
+                        changed = true;
+                    }
+                    if (changed && typeof savePeople === 'function') savePeople();
+                    try { origSet.call(localStorage, 'cell_room_check_person_v1', loginName); } catch (e) {}
+                    if (typeof refreshPickers === 'function') refreshPickers();
+                    if (typeof pickers !== 'undefined' && Array.isArray(pickers)) {
+                        pickers.forEach(p => { if (!p.input.value) p.set(loginName); });
+                    }
+                    ['wbPerson', 'ln2Person'].forEach(id => {
+                        const sel = document.getElementById(id);
+                        if (sel && !sel.value && [...sel.options].some(o => o.value === loginName)) {
+                            sel.value = loginName;
+                        }
+                    });
+                }
                 setSync('ok');
             }
 
